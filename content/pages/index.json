@@ -1,0 +1,186 @@
+{
+  "url": "https://candidpixelsbooth.com/",
+  "title": "Photo Booth | Candid Pixels LLC | Texas",
+  "meta_description": "Candid Pixels, LLC is a photo booth rental company serving the DFW area. We promise to bring excitement and fun to your next event.",
+  "og": {
+    "title": "Photo Booth | Candid Pixels LLC | Texas",
+    "description": "Candid Pixels, LLC is a photo booth rental company serving the DFW area. We promise to bring excitement and fun to your next event.",
+    "image": null,
+    "type": "website",
+    "site_name": "Candid Pixels LLC"
+  },
+  "canonical": "https://candidpixelsbooth.com/",
+  "lang": "en",
+  "headings": [
+    {
+      "level": 1,
+      "text": "The perfect photo booth rental for your next event!"
+    },
+    {
+      "level": 2,
+      "text": "Candid Pixels, LLC will help to capture those pixel perfect memories!"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "url": "https://static.wixstatic.com/media/8c00e8_e088d64dfdcd419aab92a8b69aaccacd~mv2.jpg/v1/fill/w_146,h_98,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/8c00e8_e088d64dfdcd419aab92a8b69aaccacd~mv2.jpg",
+      "alt": "SalsaPromoHighRes056.jpg",
+      "local": "media/8c00e8_e088d64dfdcd419aab92a8b69aaccacd_mv2.jpg"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "The perfect photo booth rental for your next event!"
+    },
+    {
+      "type": "paragraph",
+      "text": "Lets Make it a Night to Remember"
+    },
+    {
+      "type": "button",
+      "text": "Book Now",
+      "url": "https://candidpixelsbooth.com/get-in-touch"
+    },
+    {
+      "type": "image",
+      "url": "https://static.wixstatic.com/media/8c00e8_d3309b825e2d4806bc6afbe1b3cf040ef000.jpg/v1/fill/w_199,h_112,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/8c00e8_d3309b825e2d4806bc6afbe1b3cf040ef000.jpg",
+      "alt": "",
+      "local": "media/8c00e8_d3309b825e2d4806bc6afbe1b3cf040ef000.jpg"
+    },
+    {
+      "type": "paragraph",
+      "text": "Corporate Events"
+    },
+    {
+      "type": "button",
+      "text": "Learn More",
+      "url": "https://candidpixelsbooth.com/services"
+    },
+    {
+      "type": "image",
+      "url": "https://static.wixstatic.com/media/8c00e8_954c4f44bbe04c3d9a1c6883ea3b9d26~mv2.jpg/v1/crop/x_0,y_0,w_3952,h_2640/fill/w_1942,h_1290,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/SalsaPromoHighRes143.jpg",
+      "alt": "Corporate Party Photobooth",
+      "local": "media/8c00e8_954c4f44bbe04c3d9a1c6883ea3b9d26_mv2.jpg"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Candid Pixels, LLC will help to capture those pixel perfect memories!"
+    },
+    {
+      "type": "button",
+      "text": "Read More",
+      "url": "https://candidpixelsbooth.com/about-us"
+    }
+  ],
+  "links": [
+    {
+      "url": "https://candidpixelsbooth.com/",
+      "text": "",
+      "internal": true
+    },
+    {
+      "url": "https://candidpixelsbooth.com/pricing",
+      "text": "Pricing",
+      "internal": true
+    },
+    {
+      "url": "https://candidpixelsbooth.com/services",
+      "text": "Services",
+      "internal": true
+    },
+    {
+      "url": "https://candidpixelsbooth.com/about-us",
+      "text": "About Us",
+      "internal": true
+    },
+    {
+      "url": "https://candidpixelsbooth.com/get-in-touch",
+      "text": "Contact Us",
+      "internal": true
+    },
+    {
+      "url": "https://www.instagram.com/candidpixelsbooth",
+      "text": "",
+      "internal": false
+    },
+    {
+      "url": "https://www.facebook.com/candidpixelsbooth",
+      "text": "",
+      "internal": false
+    }
+  ],
+  "images": [
+    {
+      "url": "https://static.wixstatic.com/media/8c00e8_95ef3faecc214d5897f7eadbe1a3913a%7Emv2.png/v1/fill/w_192%2Ch_192%2Clg_1%2Cusm_0.66_1.00_0.01/8c00e8_95ef3faecc214d5897f7eadbe1a3913a%7Emv2.png",
+      "alt": "",
+      "source": "icon",
+      "local": "media/8c00e8_95ef3faecc214d5897f7eadbe1a3913a_mv2.png"
+    },
+    {
+      "url": "https://static.wixstatic.com/media/8c00e8_95ef3faecc214d5897f7eadbe1a3913a%7Emv2.png/v1/fill/w_32%2Ch_32%2Clg_1%2Cusm_0.66_1.00_0.01/8c00e8_95ef3faecc214d5897f7eadbe1a3913a%7Emv2.png",
+      "alt": "",
+      "source": "icon",
+      "local": "media/8c00e8_95ef3faecc214d5897f7eadbe1a3913a_mv2.png"
+    },
+    {
+      "url": "https://static.wixstatic.com/media/8c00e8_95ef3faecc214d5897f7eadbe1a3913a%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/8c00e8_95ef3faecc214d5897f7eadbe1a3913a%7Emv2.png",
+      "alt": "",
+      "source": "icon",
+      "local": "media/8c00e8_95ef3faecc214d5897f7eadbe1a3913a_mv2.png"
+    },
+    {
+      "url": "https://static.wixstatic.com/media/8c00e8_5d2888b91a4145e5af3d5aa6ac0d0a46~mv2.png/v1/crop/x_0,y_204,w_500,h_137/fill/w_700,h_191,al_c,lg_1,q_85,enc_avif,quality_auto/LogoV2%20(3).png",
+      "alt": "LogoV2 (3).png",
+      "source": "logo",
+      "local": "media/8c00e8_5d2888b91a4145e5af3d5aa6ac0d0a46_mv2.png"
+    },
+    {
+      "url": "https://static.wixstatic.com/media/8c00e8_e088d64dfdcd419aab92a8b69aaccacd~mv2.jpg/v1/fill/w_146,h_98,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/8c00e8_e088d64dfdcd419aab92a8b69aaccacd~mv2.jpg",
+      "alt": "SalsaPromoHighRes056.jpg",
+      "source": "img",
+      "local": "media/8c00e8_e088d64dfdcd419aab92a8b69aaccacd_mv2.jpg"
+    },
+    {
+      "url": "https://static.wixstatic.com/media/8c00e8_d3309b825e2d4806bc6afbe1b3cf040ef000.jpg/v1/fill/w_199,h_112,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/8c00e8_d3309b825e2d4806bc6afbe1b3cf040ef000.jpg",
+      "alt": "",
+      "source": "img",
+      "local": "media/8c00e8_d3309b825e2d4806bc6afbe1b3cf040ef000.jpg"
+    },
+    {
+      "url": "https://static.wixstatic.com/media/8c00e8_954c4f44bbe04c3d9a1c6883ea3b9d26~mv2.jpg/v1/crop/x_0,y_0,w_3952,h_2640/fill/w_1942,h_1290,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/SalsaPromoHighRes143.jpg",
+      "alt": "Corporate Party Photobooth",
+      "source": "srcset",
+      "local": "media/8c00e8_954c4f44bbe04c3d9a1c6883ea3b9d26_mv2.jpg"
+    },
+    {
+      "url": "https://static.wixstatic.com/media/40898a93cfff4578b1779073137eb1b4.png/v1/fill/w_80,h_80,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/40898a93cfff4578b1779073137eb1b4.png",
+      "alt": "Instagram",
+      "source": "srcset",
+      "local": "media/40898a93cfff4578b1779073137eb1b4.png"
+    },
+    {
+      "url": "https://static.wixstatic.com/media/aebe5b6fd55f471a936c72ff2c8289d7.png/v1/fill/w_80,h_80,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/aebe5b6fd55f471a936c72ff2c8289d7.png",
+      "alt": "Facebook",
+      "source": "srcset",
+      "local": "media/aebe5b6fd55f471a936c72ff2c8289d7.png"
+    }
+  ],
+  "videos": [],
+  "iframes": [],
+  "forms": [],
+  "json_ld": [
+    {
+      "@context": "https://schema.org/",
+      "@type": "WebSite",
+      "name": "Candid Pixels LLC",
+      "url": "https://www.candidpixelsbooth.com"
+    }
+  ],
+  "final_url": "https://candidpixelsbooth.com/",
+  "slug": "index",
+  "fetched_at": "2026-12-03T01:31:41+00:00",
+  "status_code": 200,
+  "duplicate_of": null
+}

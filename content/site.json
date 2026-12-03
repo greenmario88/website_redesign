@@ -1,0 +1,104 @@
+{
+  "source": "https://candidpixelsbooth.com/",
+  "crawled_at": "2026-12-03T01:31:46+00:00",
+  "scraper_version": "0.1.0",
+  "business_name": "Candid Pixels LLC",
+  "phones": [
+    "469-212-9004"
+  ],
+  "emails": [
+    "info@candidpixelsbooth.com"
+  ],
+  "social": {
+    "instagram": "https://www.instagram.com/candidpixelsbooth",
+    "facebook": "https://www.facebook.com/candidpixelsbooth"
+  },
+  "address": null,
+  "logo": {
+    "url": "https://static.wixstatic.com/media/8c00e8_5d2888b91a4145e5af3d5aa6ac0d0a46~mv2.png/v1/crop/x_0,y_204,w_500,h_137/fill/w_700,h_191,al_c,lg_1,q_85,enc_avif,quality_auto/LogoV2%20(3).png",
+    "local": "media/8c00e8_5d2888b91a4145e5af3d5aa6ac0d0a46_mv2.png"
+  },
+  "footer_text": "info@candidpixelsbooth.com 469-212-9004 ​ Serving North Texas since 2022",
+  "nav": [
+    {
+      "text": "Pricing",
+      "url": "https://candidpixelsbooth.com/pricing",
+      "children": []
+    },
+    {
+      "text": "Services",
+      "url": "https://candidpixelsbooth.com/services",
+      "children": []
+    },
+    {
+      "text": "About Us",
+      "url": "https://candidpixelsbooth.com/about-us",
+      "children": []
+    },
+    {
+      "text": "Contact Us",
+      "url": "https://candidpixelsbooth.com/get-in-touch",
+      "children": []
+    }
+  ],
+  "pages": [
+    {
+      "slug": "index",
+      "url": "https://candidpixelsbooth.com/",
+      "title": "Photo Booth | Candid Pixels LLC | Texas",
+      "json": "pages/index.json",
+      "md": "pages/index.md",
+      "in_sitemap": true,
+      "duplicate_of": null
+    },
+    {
+      "slug": "about-us",
+      "url": "https://candidpixelsbooth.com/about-us",
+      "title": "About Us | Candid Pixels LLC | Texas",
+      "json": "pages/about-us.json",
+      "md": "pages/about-us.md",
+      "in_sitemap": true,
+      "duplicate_of": null
+    },
+    {
+      "slug": "get-in-touch",
+      "url": "https://candidpixelsbooth.com/get-in-touch",
+      "title": "Contact Us | Candid Pixels LLC | Texas",
+      "json": "pages/get-in-touch.json",
+      "md": "pages/get-in-touch.md",
+      "in_sitemap": true,
+      "duplicate_of": null
+    },
+    {
+      "slug": "pricing",
+      "url": "https://candidpixelsbooth.com/pricing",
+      "title": "Pricing | Candid Pixels LLC | Texas",
+      "json": "pages/pricing.json",
+      "md": "pages/pricing.md",
+      "in_sitemap": true,
+      "duplicate_of": null
+    },
+    {
+      "slug": "services",
+      "url": "https://candidpixelsbooth.com/services",
+      "title": "Services | Candid Pixels LLC | Texas",
+      "json": "pages/services.json",
+      "md": "pages/services.md",
+      "in_sitemap": true,
+      "duplicate_of": null
+    }
+  ],
+  "sitemap_urls": [
+    "https://candidpixelsbooth.com/",
+    "https://candidpixelsbooth.com/about-us",
+    "https://candidpixelsbooth.com/get-in-touch",
+    "https://candidpixelsbooth.com/pricing",
+    "https://candidpixelsbooth.com/services"
+  ],
+  "skipped_robots": [],
+  "errors": [],
+  "offsite_media_skipped": [],
+  "truncated": 0,
+  "media_count": 18,
+  "media_bytes": 36447319
+}

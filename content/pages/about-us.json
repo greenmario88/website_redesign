@@ -1,0 +1,131 @@
+{
+  "url": "https://candidpixelsbooth.com/about-us",
+  "title": "About Us | Candid Pixels LLC | Texas",
+  "meta_description": "We are a veteran owned, husband and wife duo who loves capturing memories through photo booths. Let us help you capture your pixel perfect memories!",
+  "og": {
+    "title": "About Us | Candid Pixels LLC | Texas",
+    "description": "We are a veteran owned, husband and wife duo who loves capturing memories through photo booths. Let us help you capture your pixel perfect memories!",
+    "image": null,
+    "type": "website",
+    "site_name": "Candid Pixels LLC"
+  },
+  "canonical": "https://candidpixelsbooth.com/about-us",
+  "lang": "en",
+  "headings": [
+    {
+      "level": 1,
+      "text": "A Bit About Us!"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "A Bit About Us!"
+    },
+    {
+      "type": "image",
+      "url": "https://static.wixstatic.com/media/8c00e8_4d7841d830f0481ba55c8d76da03ff2d~mv2.jpg/v1/fill/w_345,h_720,al_c,lg_1,q_80,enc_avif,quality_auto/ECE44489-3BEB-4BB9-8DD4-0B4D90B7D800_4_5005_c.jpg",
+      "alt": "ECE44489-3BEB-4BB9-8DD4-0B4D90B7D800_4_5005_c.jpg",
+      "local": "media/8c00e8_4d7841d830f0481ba55c8d76da03ff2d_mv2.jpg"
+    },
+    {
+      "type": "paragraph",
+      "text": "We have a passion for helping people find ways to have fun and to create experiences that create memories that last. We started Candid Pixels because we love Photobooths! We are that nerdy couple that always hits up the photo booth at arcades on date nights and has the photo strips hanging on our fridge! We love to have fun and bring a smile to those around us. To bring that same excitement to others' events and bring smiles and laughter among everyone around, will be the icing on the cake!"
+    },
+    {
+      "type": "paragraph",
+      "text": "We look forward to meeting you very soon and helping you to create an experience that will bring joy and laughter for years to come!"
+    }
+  ],
+  "links": [
+    {
+      "url": "https://candidpixelsbooth.com/",
+      "text": "",
+      "internal": true
+    },
+    {
+      "url": "https://candidpixelsbooth.com/pricing",
+      "text": "Pricing",
+      "internal": true
+    },
+    {
+      "url": "https://candidpixelsbooth.com/services",
+      "text": "Services",
+      "internal": true
+    },
+    {
+      "url": "https://candidpixelsbooth.com/about-us",
+      "text": "About Us",
+      "internal": true
+    },
+    {
+      "url": "https://candidpixelsbooth.com/get-in-touch",
+      "text": "Contact Us",
+      "internal": true
+    },
+    {
+      "url": "https://www.instagram.com/candidpixelsbooth",
+      "text": "",
+      "internal": false
+    },
+    {
+      "url": "https://www.facebook.com/candidpixelsbooth",
+      "text": "",
+      "internal": false
+    }
+  ],
+  "images": [
+    {
+      "url": "https://static.wixstatic.com/media/8c00e8_95ef3faecc214d5897f7eadbe1a3913a%7Emv2.png/v1/fill/w_192%2Ch_192%2Clg_1%2Cusm_0.66_1.00_0.01/8c00e8_95ef3faecc214d5897f7eadbe1a3913a%7Emv2.png",
+      "alt": "",
+      "source": "icon",
+      "local": "media/8c00e8_95ef3faecc214d5897f7eadbe1a3913a_mv2.png"
+    },
+    {
+      "url": "https://static.wixstatic.com/media/8c00e8_95ef3faecc214d5897f7eadbe1a3913a%7Emv2.png/v1/fill/w_32%2Ch_32%2Clg_1%2Cusm_0.66_1.00_0.01/8c00e8_95ef3faecc214d5897f7eadbe1a3913a%7Emv2.png",
+      "alt": "",
+      "source": "icon",
+      "local": "media/8c00e8_95ef3faecc214d5897f7eadbe1a3913a_mv2.png"
+    },
+    {
+      "url": "https://static.wixstatic.com/media/8c00e8_95ef3faecc214d5897f7eadbe1a3913a%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/8c00e8_95ef3faecc214d5897f7eadbe1a3913a%7Emv2.png",
+      "alt": "",
+      "source": "icon",
+      "local": "media/8c00e8_95ef3faecc214d5897f7eadbe1a3913a_mv2.png"
+    },
+    {
+      "url": "https://static.wixstatic.com/media/8c00e8_5d2888b91a4145e5af3d5aa6ac0d0a46~mv2.png/v1/crop/x_0,y_204,w_500,h_137/fill/w_700,h_191,al_c,lg_1,q_85,enc_avif,quality_auto/LogoV2%20(3).png",
+      "alt": "LogoV2 (3).png",
+      "source": "logo",
+      "local": "media/8c00e8_5d2888b91a4145e5af3d5aa6ac0d0a46_mv2.png"
+    },
+    {
+      "url": "https://static.wixstatic.com/media/8c00e8_4d7841d830f0481ba55c8d76da03ff2d~mv2.jpg/v1/fill/w_345,h_720,al_c,lg_1,q_80,enc_avif,quality_auto/ECE44489-3BEB-4BB9-8DD4-0B4D90B7D800_4_5005_c.jpg",
+      "alt": "ECE44489-3BEB-4BB9-8DD4-0B4D90B7D800_4_5005_c.jpg",
+      "source": "srcset",
+      "local": "media/8c00e8_4d7841d830f0481ba55c8d76da03ff2d_mv2.jpg"
+    },
+    {
+      "url": "https://static.wixstatic.com/media/40898a93cfff4578b1779073137eb1b4.png/v1/fill/w_80,h_80,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/40898a93cfff4578b1779073137eb1b4.png",
+      "alt": "Instagram",
+      "source": "srcset",
+      "local": "media/40898a93cfff4578b1779073137eb1b4.png"
+    },
+    {
+      "url": "https://static.wixstatic.com/media/aebe5b6fd55f471a936c72ff2c8289d7.png/v1/fill/w_80,h_80,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/aebe5b6fd55f471a936c72ff2c8289d7.png",
+      "alt": "Facebook",
+      "source": "srcset",
+      "local": "media/aebe5b6fd55f471a936c72ff2c8289d7.png"
+    }
+  ],
+  "videos": [],
+  "iframes": [],
+  "forms": [],
+  "json_ld": [],
+  "final_url": "https://candidpixelsbooth.com/about-us",
+  "slug": "about-us",
+  "fetched_at": "2026-12-03T01:31:41+00:00",
+  "status_code": 200,
+  "duplicate_of": null
+}

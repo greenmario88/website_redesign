@@ -1,0 +1,275 @@
+{
+  "url": "https://candidpixelsbooth.com/services",
+  "title": "Services | Candid Pixels LLC | Texas",
+  "meta_description": "Candid Pixels, LLC Provides a fun experience with our Photo Booth through photos, GIFs, Boomerangs, videos and more for amazing memories that lasts forever! With 5 different packages to choose from, all personalized to your event.",
+  "og": {
+    "title": "Services | Candid Pixels LLC | Texas",
+    "description": "Candid Pixels, LLC Provides a fun experience with our Photo Booth through photos, GIFs, Boomerangs, videos and more for amazing memories that lasts forever! With 5 different packages to choose from, all personalized to your event.",
+    "image": null,
+    "type": "website",
+    "site_name": "Candid Pixels LLC"
+  },
+  "canonical": "https://candidpixelsbooth.com/services",
+  "lang": "en",
+  "headings": [
+    {
+      "level": 1,
+      "text": "We Capture Those Pixel Perfect Moments!"
+    },
+    {
+      "level": 2,
+      "text": "Corporate Events"
+    },
+    {
+      "level": 2,
+      "text": "Weddings"
+    },
+    {
+      "level": 2,
+      "text": "School Dances & Proms"
+    },
+    {
+      "level": 2,
+      "text": "Private Celebrations"
+    },
+    {
+      "level": 2,
+      "text": "Fitness Studio Events"
+    },
+    {
+      "level": 2,
+      "text": "Non-Profit or Fundraiser Event"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "We Capture Those Pixel Perfect Moments!"
+    },
+    {
+      "type": "button",
+      "text": "Free Consultation",
+      "url": "https://candidpixelsbooth.com/get-in-touch"
+    },
+    {
+      "type": "image",
+      "url": "https://static.wixstatic.com/media/8c00e8_543a812c7c754e5cb32103d4bd89a9d1~mv2.jpg/v1/fill/w_82,h_49,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/8c00e8_543a812c7c754e5cb32103d4bd89a9d1~mv2.jpg",
+      "alt": "",
+      "local": "media/8c00e8_543a812c7c754e5cb32103d4bd89a9d1_mv2.jpg"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Corporate Events"
+    },
+    {
+      "type": "paragraph",
+      "text": "Elevate your corporate parties and events with Candid Pixels. Employees will love the fun photos for years to come!"
+    },
+    {
+      "type": "image",
+      "url": "https://static.wixstatic.com/media/8c00e8_976ce48d017f46a1b1741c6cb05a48ec~mv2.jpg/v1/fill/w_82,h_55,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/8c00e8_976ce48d017f46a1b1741c6cb05a48ec~mv2.jpg",
+      "alt": "SalsaPromoHighRes453.jpg",
+      "local": "media/8c00e8_976ce48d017f46a1b1741c6cb05a48ec_mv2.jpg"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Weddings"
+    },
+    {
+      "type": "paragraph",
+      "text": "Make your special day complete with a fun trendy Photo Booth that will be sure to keep your guests smiling and laughing through the celebration!"
+    },
+    {
+      "type": "paragraph",
+      "text": "* We can even do a Video Guestbook!"
+    },
+    {
+      "type": "image",
+      "url": "https://static.wixstatic.com/media/8c00e8_88b29467f99245f0a351886a532581f4~mv2.jpg/v1/fill/w_82,h_55,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/8c00e8_88b29467f99245f0a351886a532581f4~mv2.jpg",
+      "alt": "SalsaPromoHighRes412.jpg",
+      "local": "media/8c00e8_88b29467f99245f0a351886a532581f4_mv2.jpg"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "School Dances & Proms"
+    },
+    {
+      "type": "paragraph",
+      "text": "Help your students make memories and have fun with friends by inviting Candid Pixels to the party!"
+    },
+    {
+      "type": "image",
+      "url": "https://static.wixstatic.com/media/8c00e8_b0613e108d5e49f8a7a0134daf28fa43~mv2.jpg/v1/fill/w_82,h_54,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/8c00e8_b0613e108d5e49f8a7a0134daf28fa43~mv2.jpg",
+      "alt": "SalsaPromoHighRes370.jpg",
+      "local": "media/8c00e8_b0613e108d5e49f8a7a0134daf28fa43_mv2.jpg"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Private Celebrations"
+    },
+    {
+      "type": "paragraph",
+      "text": "Whatever your event, we can make sure that you and your friends, family, co-workers, etc. have the time of your life and can share those memories with those close."
+    },
+    {
+      "type": "image",
+      "url": "https://static.wixstatic.com/media/8c00e8_3870604d8eed4297a7546b37a8716a55~mv2.jpg/v1/fill/w_68,h_103,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/8c00e8_3870604d8eed4297a7546b37a8716a55~mv2.jpg",
+      "alt": "SalsaPromoHighRes316.jpg",
+      "local": "media/8c00e8_3870604d8eed4297a7546b37a8716a55_mv2.jpg"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Fitness Studio Events"
+    },
+    {
+      "type": "paragraph",
+      "text": "Have a Grand Opening or a Theme Night coming up? Candid Pixels can be there to help you capture the fun with clients/members and provide marketing materials to help promote your business!"
+    },
+    {
+      "type": "image",
+      "url": "https://static.wixstatic.com/media/8c00e8_8d9efe2cec0a481b93929e25e086c633~mv2.jpg/v1/fill/w_82,h_50,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/8c00e8_8d9efe2cec0a481b93929e25e086c633~mv2.jpg",
+      "alt": "",
+      "local": "media/8c00e8_8d9efe2cec0a481b93929e25e086c633_mv2.jpg"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Non-Profit or Fundraiser Event"
+    },
+    {
+      "type": "paragraph",
+      "text": "We love giving back! Candid Pixels can help at that extra something to your event. Ask us how to apply to be our FREE Non-Profit or Fundraiser Event of the Year!"
+    },
+    {
+      "type": "button",
+      "text": "Free Consultation",
+      "url": "https://candidpixelsbooth.com/get-in-touch"
+    }
+  ],
+  "links": [
+    {
+      "url": "https://candidpixelsbooth.com/",
+      "text": "",
+      "internal": true
+    },
+    {
+      "url": "https://candidpixelsbooth.com/pricing",
+      "text": "Pricing",
+      "internal": true
+    },
+    {
+      "url": "https://candidpixelsbooth.com/services",
+      "text": "Services",
+      "internal": true
+    },
+    {
+      "url": "https://candidpixelsbooth.com/about-us",
+      "text": "About Us",
+      "internal": true
+    },
+    {
+      "url": "https://candidpixelsbooth.com/get-in-touch",
+      "text": "Contact Us",
+      "internal": true
+    },
+    {
+      "url": "https://www.instagram.com/candidpixelsbooth",
+      "text": "",
+      "internal": false
+    },
+    {
+      "url": "https://www.facebook.com/candidpixelsbooth",
+      "text": "",
+      "internal": false
+    }
+  ],
+  "images": [
+    {
+      "url": "https://static.wixstatic.com/media/8c00e8_95ef3faecc214d5897f7eadbe1a3913a%7Emv2.png/v1/fill/w_192%2Ch_192%2Clg_1%2Cusm_0.66_1.00_0.01/8c00e8_95ef3faecc214d5897f7eadbe1a3913a%7Emv2.png",
+      "alt": "",
+      "source": "icon",
+      "local": "media/8c00e8_95ef3faecc214d5897f7eadbe1a3913a_mv2.png"
+    },
+    {
+      "url": "https://static.wixstatic.com/media/8c00e8_95ef3faecc214d5897f7eadbe1a3913a%7Emv2.png/v1/fill/w_32%2Ch_32%2Clg_1%2Cusm_0.66_1.00_0.01/8c00e8_95ef3faecc214d5897f7eadbe1a3913a%7Emv2.png",
+      "alt": "",
+      "source": "icon",
+      "local": "media/8c00e8_95ef3faecc214d5897f7eadbe1a3913a_mv2.png"
+    },
+    {
+      "url": "https://static.wixstatic.com/media/8c00e8_95ef3faecc214d5897f7eadbe1a3913a%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/8c00e8_95ef3faecc214d5897f7eadbe1a3913a%7Emv2.png",
+      "alt": "",
+      "source": "icon",
+      "local": "media/8c00e8_95ef3faecc214d5897f7eadbe1a3913a_mv2.png"
+    },
+    {
+      "url": "https://static.wixstatic.com/media/8c00e8_5d2888b91a4145e5af3d5aa6ac0d0a46~mv2.png/v1/crop/x_0,y_204,w_500,h_137/fill/w_700,h_191,al_c,lg_1,q_85,enc_avif,quality_auto/LogoV2%20(3).png",
+      "alt": "LogoV2 (3).png",
+      "source": "logo",
+      "local": "media/8c00e8_5d2888b91a4145e5af3d5aa6ac0d0a46_mv2.png"
+    },
+    {
+      "url": "https://static.wixstatic.com/media/8c00e8_543a812c7c754e5cb32103d4bd89a9d1~mv2.jpg/v1/fill/w_82,h_49,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/8c00e8_543a812c7c754e5cb32103d4bd89a9d1~mv2.jpg",
+      "alt": "",
+      "source": "img",
+      "local": "media/8c00e8_543a812c7c754e5cb32103d4bd89a9d1_mv2.jpg"
+    },
+    {
+      "url": "https://static.wixstatic.com/media/8c00e8_976ce48d017f46a1b1741c6cb05a48ec~mv2.jpg/v1/fill/w_82,h_55,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/8c00e8_976ce48d017f46a1b1741c6cb05a48ec~mv2.jpg",
+      "alt": "SalsaPromoHighRes453.jpg",
+      "source": "img",
+      "local": "media/8c00e8_976ce48d017f46a1b1741c6cb05a48ec_mv2.jpg"
+    },
+    {
+      "url": "https://static.wixstatic.com/media/8c00e8_88b29467f99245f0a351886a532581f4~mv2.jpg/v1/fill/w_82,h_55,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/8c00e8_88b29467f99245f0a351886a532581f4~mv2.jpg",
+      "alt": "SalsaPromoHighRes412.jpg",
+      "source": "img",
+      "local": "media/8c00e8_88b29467f99245f0a351886a532581f4_mv2.jpg"
+    },
+    {
+      "url": "https://static.wixstatic.com/media/8c00e8_b0613e108d5e49f8a7a0134daf28fa43~mv2.jpg/v1/fill/w_82,h_54,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/8c00e8_b0613e108d5e49f8a7a0134daf28fa43~mv2.jpg",
+      "alt": "SalsaPromoHighRes370.jpg",
+      "source": "img",
+      "local": "media/8c00e8_b0613e108d5e49f8a7a0134daf28fa43_mv2.jpg"
+    },
+    {
+      "url": "https://static.wixstatic.com/media/8c00e8_3870604d8eed4297a7546b37a8716a55~mv2.jpg/v1/fill/w_68,h_103,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/8c00e8_3870604d8eed4297a7546b37a8716a55~mv2.jpg",
+      "alt": "SalsaPromoHighRes316.jpg",
+      "source": "img",
+      "local": "media/8c00e8_3870604d8eed4297a7546b37a8716a55_mv2.jpg"
+    },
+    {
+      "url": "https://static.wixstatic.com/media/8c00e8_8d9efe2cec0a481b93929e25e086c633~mv2.jpg/v1/fill/w_82,h_50,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/8c00e8_8d9efe2cec0a481b93929e25e086c633~mv2.jpg",
+      "alt": "",
+      "source": "img",
+      "local": "media/8c00e8_8d9efe2cec0a481b93929e25e086c633_mv2.jpg"
+    },
+    {
+      "url": "https://static.wixstatic.com/media/40898a93cfff4578b1779073137eb1b4.png/v1/fill/w_80,h_80,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/40898a93cfff4578b1779073137eb1b4.png",
+      "alt": "Instagram",
+      "source": "srcset",
+      "local": "media/40898a93cfff4578b1779073137eb1b4.png"
+    },
+    {
+      "url": "https://static.wixstatic.com/media/aebe5b6fd55f471a936c72ff2c8289d7.png/v1/fill/w_80,h_80,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/aebe5b6fd55f471a936c72ff2c8289d7.png",
+      "alt": "Facebook",
+      "source": "srcset",
+      "local": "media/aebe5b6fd55f471a936c72ff2c8289d7.png"
+    }
+  ],
+  "videos": [],
+  "iframes": [],
+  "forms": [],
+  "json_ld": [],
+  "final_url": "https://candidpixelsbooth.com/services",
+  "slug": "services",
+  "fetched_at": "2026-12-03T01:31:46+00:00",
+  "status_code": 200,
+  "duplicate_of": null
+}
