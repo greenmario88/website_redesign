@@ -1,0 +1,453 @@
+{
+  "url": "https://candidpixelsbooth.com/pricing",
+  "title": "Pricing | Candid Pixels LLC | Texas",
+  "meta_description": null,
+  "og": {
+    "title": "Pricing | Candid Pixels LLC | Texas",
+    "description": null,
+    "image": null,
+    "type": "website",
+    "site_name": "Candid Pixels LLC"
+  },
+  "canonical": "https://candidpixelsbooth.com/pricing",
+  "lang": "en",
+  "headings": [
+    {
+      "level": 1,
+      "text": "Our Package Pricing"
+    },
+    {
+      "level": 2,
+      "text": "Bronze Package"
+    },
+    {
+      "level": 2,
+      "text": "$400"
+    },
+    {
+      "level": 2,
+      "text": "Silver Package"
+    },
+    {
+      "level": 2,
+      "text": "$600"
+    },
+    {
+      "level": 2,
+      "text": "Gold Package"
+    },
+    {
+      "level": 2,
+      "text": "$800"
+    },
+    {
+      "level": 2,
+      "text": "Platinum Package"
+    },
+    {
+      "level": 2,
+      "text": "$1000"
+    },
+    {
+      "level": 3,
+      "text": "Instant Book Booths"
+    },
+    {
+      "level": 1,
+      "text": "READY- SET- BOOTH"
+    },
+    {
+      "level": 2,
+      "text": "$250"
+    },
+    {
+      "level": 1,
+      "text": "YOUR Booth"
+    },
+    {
+      "level": 2,
+      "text": "$150"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Our Package Pricing"
+    },
+    {
+      "type": "image",
+      "url": "https://static.wixstatic.com/media/8c00e8_d7430f463d8d4bb69d4814f8b970ddb2~mv2.png/v1/fill/w_376,h_376,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Bronze%20Booth.png",
+      "alt": "Bronze Booth.png",
+      "local": "media/8c00e8_d7430f463d8d4bb69d4814f8b970ddb2_mv2.png"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Bronze Package"
+    },
+    {
+      "type": "paragraph",
+      "text": "This package includes:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "4 - Hour Photo Booth Rental",
+        "Choice of between 4 Bronze Level Backdrops",
+        "Template Overlay",
+        "Receive Photos by E-Mail or Text",
+        "Photo Options:",
+        "- Photo",
+        "- GIF",
+        "Live Gallery"
+      ]
+    },
+    {
+      "type": "button",
+      "text": "Free Consultation",
+      "url": "https://candidpixelsbooth.com/get-in-touch"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "$400"
+    },
+    {
+      "type": "image",
+      "url": "https://static.wixstatic.com/media/8c00e8_6588327405924b8b95025eab5ff545d2~mv2.png/v1/fill/w_376,h_376,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Silver%20Booth.png",
+      "alt": "Silver Booth.png",
+      "local": "media/8c00e8_6588327405924b8b95025eab5ff545d2_mv2.png"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Silver Package"
+    },
+    {
+      "type": "paragraph",
+      "text": "This package includes:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "4 - Hour Photo Booth Rental",
+        "Choice of Silver or Below Level Backdrop",
+        "Template Overlay",
+        "Custom Lighting",
+        "Custom Live Gallery",
+        "Photo Options:",
+        "- Photo",
+        "- GIF",
+        "- Boomerang",
+        "Filters",
+        "- Choice of 1-2"
+      ]
+    },
+    {
+      "type": "button",
+      "text": "Free Consultation",
+      "url": "https://candidpixelsbooth.com/get-in-touch"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "$600"
+    },
+    {
+      "type": "image",
+      "url": "https://static.wixstatic.com/media/8c00e8_3a341d4024614694beb5b45bf1f82717~mv2.png/v1/fill/w_376,h_376,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Gold%20Booth.png",
+      "alt": "Gold Booth.png",
+      "local": "media/8c00e8_3a341d4024614694beb5b45bf1f82717_mv2.png"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Gold Package"
+    },
+    {
+      "type": "paragraph",
+      "text": "This package includes:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "4 - Hour Photo Booth Rental",
+        "Choice of Any Level Backdrop",
+        "Custom Overlay",
+        "Custom Lighting",
+        "Custom Live Gallery",
+        "Live Slide Show Gallery",
+        "Customized Screens",
+        "Virtual Props",
+        "Photo Options:",
+        "- Photo",
+        "- Boomerang",
+        "- GIF",
+        "- Video",
+        "Filters",
+        "- All 6 Filters"
+      ]
+    },
+    {
+      "type": "button",
+      "text": "Free Consultation",
+      "url": "https://candidpixelsbooth.com/get-in-touch"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "$800"
+    },
+    {
+      "type": "image",
+      "url": "https://static.wixstatic.com/media/8c00e8_2f8ae5b9dd564098a396dabfde49a6f4~mv2.png/v1/fill/w_376,h_376,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Platinum%20Booth.png",
+      "alt": "Platinum Booth.png",
+      "local": "media/8c00e8_2f8ae5b9dd564098a396dabfde49a6f4_mv2.png"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Platinum Package"
+    },
+    {
+      "type": "paragraph",
+      "text": "This package includes:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "4 - Hour Photo Booth Rental",
+        "Choice of Any Level Backdrop (Including Green Screen)",
+        "Custom Overlay",
+        "Custom Lighting",
+        "Custom Live Gallery",
+        "Live Slide Show Gallery (Smart TV MUST be Available)",
+        "Customized Screens",
+        "Virtual Props",
+        "Survey Mode",
+        "Photo Options:",
+        "- Photo",
+        "- Boomerang",
+        "- GIF",
+        "- Video",
+        "Filters",
+        "- All 6 Filters"
+      ]
+    },
+    {
+      "type": "button",
+      "text": "Free Consultation",
+      "url": "https://candidpixelsbooth.com/get-in-touch"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "$1000"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Instant Book Booths"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "READY- SET- BOOTH"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Choice Between 2 Back Drops",
+        "2 Hour Rental",
+        "Name on Photo Template",
+        "Receive Photos by Text & Email",
+        "Photo Options:",
+        "- Photo​",
+        "Live Gallery"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "$250"
+    },
+    {
+      "type": "button",
+      "text": "Book Now",
+      "url": "https://www.honeybook.com/widget/candid_pixels_llc_212954/cf_id/627fcec37f43ed002a98cdb7"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "YOUR Booth"
+    },
+    {
+      "type": "paragraph",
+      "text": "This Booth options is a drop and go DIY option. YOUR Booth Includes:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "The Photo Booth being dropped off, set up, and torn down.",
+        "2 Hour Rental",
+        "Receive Photos by Text & Email",
+        "Live Gallery"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "You Provide:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Backdrop",
+        "Any graphics or overlays wanted on the photo template"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "$150"
+    },
+    {
+      "type": "button",
+      "text": "Book Now",
+      "url": "https://www.honeybook.com/widget/candid_pixels_llc_212954/cf_id/627fcec37f43ed002a98cdb7"
+    },
+    {
+      "type": "paragraph",
+      "text": "Not seeing the package that fits your needs? Click below and we will help to design your perfect photo booth package."
+    },
+    {
+      "type": "paragraph",
+      "text": "​"
+    },
+    {
+      "type": "button",
+      "text": "Free Consultation",
+      "url": "https://candidpixelsbooth.com/get-in-touch"
+    }
+  ],
+  "links": [
+    {
+      "url": "https://candidpixelsbooth.com/",
+      "text": "",
+      "internal": true
+    },
+    {
+      "url": "https://candidpixelsbooth.com/pricing",
+      "text": "Pricing",
+      "internal": true
+    },
+    {
+      "url": "https://candidpixelsbooth.com/services",
+      "text": "Services",
+      "internal": true
+    },
+    {
+      "url": "https://candidpixelsbooth.com/about-us",
+      "text": "About Us",
+      "internal": true
+    },
+    {
+      "url": "https://candidpixelsbooth.com/get-in-touch",
+      "text": "Contact Us",
+      "internal": true
+    },
+    {
+      "url": "https://www.honeybook.com/widget/candid_pixels_llc_212954/cf_id/627fcec37f43ed002a98cdb7",
+      "text": "Book Now",
+      "internal": false
+    },
+    {
+      "url": "https://www.instagram.com/candidpixelsbooth",
+      "text": "",
+      "internal": false
+    },
+    {
+      "url": "https://www.facebook.com/candidpixelsbooth",
+      "text": "",
+      "internal": false
+    }
+  ],
+  "images": [
+    {
+      "url": "https://static.wixstatic.com/media/8c00e8_95ef3faecc214d5897f7eadbe1a3913a%7Emv2.png/v1/fill/w_192%2Ch_192%2Clg_1%2Cusm_0.66_1.00_0.01/8c00e8_95ef3faecc214d5897f7eadbe1a3913a%7Emv2.png",
+      "alt": "",
+      "source": "icon",
+      "local": "media/8c00e8_95ef3faecc214d5897f7eadbe1a3913a_mv2.png"
+    },
+    {
+      "url": "https://static.wixstatic.com/media/8c00e8_95ef3faecc214d5897f7eadbe1a3913a%7Emv2.png/v1/fill/w_32%2Ch_32%2Clg_1%2Cusm_0.66_1.00_0.01/8c00e8_95ef3faecc214d5897f7eadbe1a3913a%7Emv2.png",
+      "alt": "",
+      "source": "icon",
+      "local": "media/8c00e8_95ef3faecc214d5897f7eadbe1a3913a_mv2.png"
+    },
+    {
+      "url": "https://static.wixstatic.com/media/8c00e8_95ef3faecc214d5897f7eadbe1a3913a%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/8c00e8_95ef3faecc214d5897f7eadbe1a3913a%7Emv2.png",
+      "alt": "",
+      "source": "icon",
+      "local": "media/8c00e8_95ef3faecc214d5897f7eadbe1a3913a_mv2.png"
+    },
+    {
+      "url": "https://static.wixstatic.com/media/8c00e8_5d2888b91a4145e5af3d5aa6ac0d0a46~mv2.png/v1/crop/x_0,y_204,w_500,h_137/fill/w_700,h_191,al_c,lg_1,q_85,enc_avif,quality_auto/LogoV2%20(3).png",
+      "alt": "LogoV2 (3).png",
+      "source": "logo",
+      "local": "media/8c00e8_5d2888b91a4145e5af3d5aa6ac0d0a46_mv2.png"
+    },
+    {
+      "url": "https://static.wixstatic.com/media/8c00e8_d7430f463d8d4bb69d4814f8b970ddb2~mv2.png/v1/fill/w_376,h_376,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Bronze%20Booth.png",
+      "alt": "Bronze Booth.png",
+      "source": "srcset",
+      "local": "media/8c00e8_d7430f463d8d4bb69d4814f8b970ddb2_mv2.png"
+    },
+    {
+      "url": "https://static.wixstatic.com/media/8c00e8_6588327405924b8b95025eab5ff545d2~mv2.png/v1/fill/w_376,h_376,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Silver%20Booth.png",
+      "alt": "Silver Booth.png",
+      "source": "srcset",
+      "local": "media/8c00e8_6588327405924b8b95025eab5ff545d2_mv2.png"
+    },
+    {
+      "url": "https://static.wixstatic.com/media/8c00e8_3a341d4024614694beb5b45bf1f82717~mv2.png/v1/fill/w_376,h_376,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Gold%20Booth.png",
+      "alt": "Gold Booth.png",
+      "source": "srcset",
+      "local": "media/8c00e8_3a341d4024614694beb5b45bf1f82717_mv2.png"
+    },
+    {
+      "url": "https://static.wixstatic.com/media/8c00e8_2f8ae5b9dd564098a396dabfde49a6f4~mv2.png/v1/fill/w_376,h_376,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Platinum%20Booth.png",
+      "alt": "Platinum Booth.png",
+      "source": "srcset",
+      "local": "media/8c00e8_2f8ae5b9dd564098a396dabfde49a6f4_mv2.png"
+    },
+    {
+      "url": "https://static.wixstatic.com/media/40898a93cfff4578b1779073137eb1b4.png/v1/fill/w_80,h_80,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/40898a93cfff4578b1779073137eb1b4.png",
+      "alt": "Instagram",
+      "source": "srcset",
+      "local": "media/40898a93cfff4578b1779073137eb1b4.png"
+    },
+    {
+      "url": "https://static.wixstatic.com/media/aebe5b6fd55f471a936c72ff2c8289d7.png/v1/fill/w_80,h_80,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/aebe5b6fd55f471a936c72ff2c8289d7.png",
+      "alt": "Facebook",
+      "source": "srcset",
+      "local": "media/aebe5b6fd55f471a936c72ff2c8289d7.png"
+    }
+  ],
+  "videos": [],
+  "iframes": [],
+  "forms": [],
+  "json_ld": [],
+  "final_url": "https://candidpixelsbooth.com/pricing",
+  "slug": "pricing",
+  "fetched_at": "2026-12-03T01:31:42+00:00",
+  "status_code": 200,
+  "duplicate_of": null
+}
