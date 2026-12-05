@@ -32,9 +32,16 @@
     var t = P.optionPrice(data, state, 'hours', state.hours);
     return state.hours + ' hours, ' + (t === 'Included' ? 'included' : t);
   }
+  /* Levels (in data.levels order) that have at least one backdrop the start offers. */
+  function visibleTiers(P, data, start) {
+    var ok = P.backdropChoices(data, start);
+    return data.levels.filter(function (lv) {
+      return data.backdrops.some(function (b) { return b.level === lv && ok.indexOf(b.id) !== -1; });
+    });
+  }
   if (typeof module === 'object' && module.exports) {
     module.exports = { modeText: modeText, liveText: liveText, needText: needText, allowedIndex: allowedIndex,
-      hoursValueText: hoursValueText, IDS: IDS };
+      hoursValueText: hoursValueText, visibleTiers: visibleTiers, IDS: IDS };
     return;
   }
 
@@ -105,7 +112,9 @@
         text(price, P.optionPrice(data, state, g, v));
       }
     });
+    var tiers = visibleTiers(P, data, st);
     $$('.backdrop-tier').forEach(function (t) {
+      show(t, has(tiers, t.getAttribute('data-level')));
       var first = data.backdrops.filter(function (b) { return b.level === t.getAttribute('data-level'); })[0];
       var on = !!st && !!first && P.backdropIncluded(data, st, first.id), note = $('[data-tier-note]', t);
       text(note, on ? 'Included ' + (pre ? 'in ' : 'with ') + label : '');
@@ -218,7 +227,7 @@
     if (i < 0 || i >= steps.length || i > allowedIndex(miss)) return;
     steps[from].hidden = true;
     steps[from].className = 'builder-step';
-    if (IDS[i] === 'backdrop') $$('.backdrop-thumb template').forEach(unpack);  /* thumbnails load on the first visit to step 3 */
+    if (IDS[i] === 'backdrop') $$('.builder-option--thumb:not([hidden]) .backdrop-thumb template').forEach(unpack);  /* only the thumbnails the start shows */
     current = i;
     steps[i].hidden = false;
     if (i !== from && !still) steps[i].className = 'builder-step ' + (i > from ? 'is-enter-fwd' : 'is-enter-back');

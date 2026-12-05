@@ -66,28 +66,35 @@ test('5 changes fall back to a la carte', () => {
 });
 
 test('6 backdrop level rules', () => {
-  const check = (start, ids, mode, tot) => ids.forEach((b) => {
+  const ok = (start, ids, tot) => ids.forEach((b) => {
     const q = P.quote(data, st(start, { backdrop: b }));
-    assert.equal(q.mode, mode, start + ' ' + b);
+    assert.equal(q.mode, 'package', start + ' ' + b);
     assert.equal(q.total, tot, start + ' ' + b);
   });
-  check('silver', idsOf('bronze').concat(idsOf('silver')), 'package', 600);
-  check('silver', idsOf('gold').concat(idsOf('platinum')), 'custom', 665);
-  check('bronze', idsOf('silver'), 'custom', 445);
-  check('gold', idsOf('gold'), 'package', 800);
-  check('gold', idsOf('platinum').filter((b) => b !== 'green-screen'), 'custom', 890);
-  check('platinum', PRICED, 'package', 1000);
+  const none = (start, ids) => ids.forEach((b) => {
+    const s = st(start, { backdrop: b });
+    assert.equal(s.backdrop, null, start + ' ' + b);
+    assert.deepEqual(P.missing(data, s), ['backdrop'], start + ' ' + b);
+    assert.notEqual(P.quote(data, s).mode, 'package', start + ' ' + b);
+  });
+  ok('silver', idsOf('bronze').concat(idsOf('silver')), 600);
+  none('silver', idsOf('gold').concat(idsOf('platinum')));
+  ok('bronze', idsOf('bronze'), 400);
+  none('bronze', idsOf('silver').concat(idsOf('gold'), idsOf('platinum')));
+  ok('gold', idsOf('bronze').concat(idsOf('silver'), idsOf('gold')), 800);
+  none('gold', idsOf('platinum'));
+  ok('platinum', PRICED, 1000);
 });
 
 test('7 green screen', () => {
-  let q = P.quote(data, st('gold', { backdrop: 'green-screen' }));
-  assert.equal(q.mode, 'custom'); assert.equal(q.total, 890);
-  q = P.quote(data, st('platinum', { backdrop: 'green-screen' }));
+  const q = P.quote(data, st('platinum', { backdrop: 'green-screen' }));
   assert.equal(q.mode, 'package'); assert.equal(q.total, 1000);
-  q = P.quote(data, st('bronze', { backdrop: 'green-screen' }));
-  assert.equal(q.mode, 'custom'); assert.equal(q.total, 445);
-  q = P.quote(data, st('silver', { backdrop: 'green-screen' }));
-  assert.equal(q.mode, 'custom'); assert.equal(q.total, 665);
+  ['bronze', 'silver', 'gold'].forEach((id) => {
+    const s = st(id, { backdrop: 'green-screen' });
+    assert.equal(s.backdrop, null, id);
+    assert.deepEqual(P.missing(data, s), ['backdrop'], id);
+    assert.notEqual(P.quote(data, s).mode, 'package', id);
+  });
 });
 
 test('8 photo rule', () => {
@@ -252,9 +259,15 @@ test('20 package contents: price is package only while contents match, savings 9
   const price = { bronze: 400, silver: 600, gold: 800, platinum: 1000 };
   for (const id of PRESETS) {
     for (const b of PRICED) {
-      const q = P.quote(data, st(id, { backdrop: b }));
-      assert.equal(q.mode, lvl[id].includes(b) ? 'package' : 'custom', id + ' ' + b);
-      if (q.mode === 'package') assert.equal(q.total, price[id]);
+      const s = st(id, { backdrop: b });
+      if (lvl[id].includes(b)) {
+        const q = P.quote(data, s);
+        assert.equal(q.mode, 'package', id + ' ' + b);
+        assert.equal(q.total, price[id], id + ' ' + b);
+      } else {
+        assert.equal(s.backdrop, null, id + ' ' + b);
+        assert.deepEqual(P.missing(data, s), ['backdrop'], id + ' ' + b);
+      }
     }
     const eq = alacarteOracle(st(id));
     const ratio = (eq - price[id]) / eq;
@@ -275,7 +288,7 @@ test('21 undoing a change restores the package price (change, then undo, on the 
   for (const id of PRESETS.concat(['ready-set-booth', 'your-booth'])) {
     const s0 = st(id), pristine = total(s0), mode0 = P.quote(data, s0).mode;
     const steps = [
-      { hours: 6 }, { filters: !s0.filters }, { backdrop: id === 'your-booth' ? 'green-screen' : 'green-screen' },
+      { hours: 6 }, { filters: !s0.filters }, { backdrop: P.backdropChoices(data, id).slice(-1)[0] },
       { extras: EX_ALL }, { photo: PH_ALL },
     ];
     let cur = s0;
@@ -300,8 +313,9 @@ test('21b level order comes from data.levels, not from the backdrops list', () =
   const d = JSON.parse(JSON.stringify(data));
   const silverIds = idsOf('silver');
   d.backdrops.filter((b) => b.level === 'silver').forEach((b) => { b.level = 'gold'; });
-  const silver = Object.assign({}, P.startState(d, 'silver'), { backdrop: first('gold') });
-  assert.equal(P.quote(d, P.normalize(d, silver)).mode, 'custom');
+  assert.deepEqual(P.backdropChoices(d, 'silver'), idsOf('bronze'));
+  assert.equal(P.normalize(d, Object.assign(P.startState(d, 'silver'), { backdrop: first('gold') })).backdrop, null);
+  assert.ok(P.backdropChoices(d, 'gold').includes(silverIds[0]));
   assert.equal(P.backdropIncluded(d, 'gold', silverIds[0]), true);
 });
 
@@ -374,7 +388,7 @@ test('28 hours option price text', () => {
   const h = (s, v) => P.optionPrice(data, s, 'hours', v);
   assert.deepEqual([2, 3, 4, 5, 6].map((v) => h(st('gold'), v)), ['\u2212$55', '+$45', 'Included', '+$135', '+$180']);
   assert.deepEqual([2, 3, 5].map((v) => h(st('bronze'), v)), ['\u2212$100', '+$0', '+$90']);
-  assert.equal(h(st('gold', { backdrop: 'wedding-courtyard' }), 5), '+$45');
+  assert.equal(h(st('gold', { filters: false }), 5), '+$45');
   assert.deepEqual([2, 4, 6].map((v) => h(st('ready-set-booth'), v)), ['Included', '+$90', '+$180']);
   assert.equal(h(st('custom'), 4), '$345');
 });
@@ -433,7 +447,8 @@ test('31 full product against an independent calculator: start x hours x backdro
   for (const start of ['custom', 'bronze', 'silver', 'gold', 'platinum', 'ready-set-booth', 'your-booth']) {
     const inst = start === 'ready-set-booth' || start === 'your-booth';
     const hs = start === 'custom' ? [null, 2, 3, 4, 5, 6] : [2, 3, 4, 5, 6];
-    const bds = start === 'custom' || start === 'your-booth' ? ['own'].concat(SPEC_ALL) : SPEC_ALL;
+    const bds = start === 'custom' || start === 'your-booth' ? ['own'].concat(SPEC_ALL) :
+      PRE[start] ? LV.slice(0, LV.indexOf(PRE[start][1]) + 1).flatMap((l) => SPEC_TIERS[l]) : SPEC_ALL;
     const ovs = start === 'your-booth' ? ['standard', 'custom', 'own'] : ['standard', 'custom', 'none'];
     for (const h of hs) for (const b of bds) for (const o of ovs) for (const ph of subsets(PHS, 1, inst ? ['photo'] : []))
       for (const f of [false, true]) for (const ex of subsets(EXS, 0, inst ? ['live_gallery'] : [])) {
@@ -453,7 +468,12 @@ test('31 full product against an independent calculator: start x hours x backdro
         n++;
       }
   }
-  assert.ok(n > 2000000);
+  assert.equal(n, 1412160);
+  for (const start of PRESETS) {
+    const own = LV.slice(0, LV.indexOf(PRE[start][1]) + 1).flatMap((l) => SPEC_TIERS[l]);
+    for (const b of SPEC_ALL.filter((x) => !own.includes(x)))
+      assert.equal(P.normalize(data, Object.assign(P.startState(data, start), { backdrop: b })).backdrop, null, start + ' ' + b);
+  }
 });
 
 test('32 Build your own untouched state: $0, hours then backdrop then capture missing; package savings fixed', () => {
@@ -471,4 +491,58 @@ test('32 Build your own untouched state: $0, hours then backdrop then capture mi
   assert.equal(P.startState(data, 'your-booth').overlay, 'own');
   assert.deepEqual(['custom', 'bronze', 'silver', 'gold', 'platinum', 'ready-set-booth'].map((s) => P.startState(data, s).overlay),
     ['standard', 'standard', 'standard', 'custom', 'custom', 'standard']);
+});
+
+test('33 exact backdrop ids offered per start', () => {
+  const T = SPEC_TIERS;
+  const want = {
+    bronze: T.bronze,
+    silver: T.bronze.concat(T.silver),
+    gold: T.bronze.concat(T.silver, T.gold),
+    platinum: SPEC_ALL,
+    custom: ['own'].concat(SPEC_ALL),
+    'ready-set-booth': SPEC_ALL,
+    'your-booth': ['own'].concat(SPEC_ALL),
+  };
+  const len = { bronze: 4, silver: 10, gold: 17, platinum: 24, custom: 25, 'ready-set-booth': 24, 'your-booth': 25 };
+  Object.keys(want).forEach((id) => {
+    assert.deepEqual(P.backdropChoices(data, id), want[id], id);
+    assert.equal(P.backdropChoices(data, id).length, len[id], id);
+    assert.equal(P.backdropChoices(data, id).includes('green-screen'),
+      ['platinum', 'custom', 'ready-set-booth', 'your-booth'].includes(id), id);
+  });
+});
+
+test('34 Instant Book and Build your own are unchanged', () => {
+  SPEC_ALL.forEach((b) => {
+    assert.equal(total(st('ready-set-booth', { backdrop: b })), SPEC_TIERS.bronze.includes(b) ? 250 : 350, b);
+    assert.equal(total(st('your-booth', { backdrop: b })), 250, b);
+    assert.equal(total(base({ backdrop: b })), 300, b);
+  });
+  assert.equal(total(st('your-booth', { backdrop: 'own' })), 150);
+  assert.equal(total(base({ backdrop: 'own' })), 200);
+  assert.equal(P.backdropLabel(data, 'your-booth', 'own'), 'You provide the backdrop');
+});
+
+test('35 start switching uses the start state, never the old backdrop', () => {
+  assert.equal(P.quote(data, st('platinum', { backdrop: 'green-screen' })).mode, 'package');
+  assert.equal(total(st('platinum', { backdrop: 'green-screen' })), 1000);
+  const starts = ['custom', 'bronze', 'silver', 'gold', 'platinum', 'ready-set-booth', 'your-booth'];
+  const price = { bronze: 400, silver: 600, gold: 800, platinum: 1000 };
+  starts.forEach((from) => starts.forEach((to) => {
+    const dirty = Object.assign({}, P.startState(data, from), { backdrop: 'green-screen' });
+    const carried = P.normalize(data, Object.assign({}, dirty, { start: to }));
+    assert.ok(carried.backdrop === null || P.backdropChoices(data, to).includes(carried.backdrop), from + '>' + to);
+    const s = P.startState(data, to);
+    assert.deepEqual(s, P.startState(data, to), from + '>' + to);
+    if (to === 'custom') assert.equal(s.backdrop, null);
+    else assert.ok(P.backdropChoices(data, to).includes(s.backdrop), to);
+    assert.deepEqual(s, P.normalize(data, s), to);
+    if (price[to]) {
+      const q = P.quote(data, s);
+      assert.equal(q.mode, 'package', to);
+      assert.equal(q.total, price[to], to);
+    }
+  }));
+  assert.equal(P.normalize(data, Object.assign({}, st('platinum', { backdrop: 'green-screen' }), { start: 'gold' })).backdrop, null);
 });

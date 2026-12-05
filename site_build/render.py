@@ -174,7 +174,7 @@ def package_cards_html(cards, presets, featured_label: str, pictures: dict) -> s
             f'  <p class="price-card__term">{_e(c["term"])}</p>\n'
             '  <p class="start-card__selected" aria-hidden="true">Selected</p>\n'
             + _card_details(inner, cid)
-            + f'  <a class="btn btn--secondary" href="{BOOK_HREF}">Free Consultation</a>\n'
+            + f'  <a class="btn btn--secondary start-card__cta" href="{BOOK_HREF}">Free Consultation</a>\n'
             "</article>")
     return "\n".join(out)
 
@@ -197,7 +197,7 @@ def instant_cards_html(cards, instant) -> str:
             + f'  <p class="price" id="start-price-{_e(cid)}">${by_id[cid]["price"]}</p>\n{lead}'
             '  <p class="start-card__selected" aria-hidden="true">Selected</p>\n'
             + _card_details(groups, cid)
-            + f'  <a class="btn btn--primary" href="{BOOK_HREF}">Book Now</a>\n'
+            + f'  <a class="btn btn--primary start-card__cta" href="{BOOK_HREF}">Book Now</a>\n'
             "</article>")
     return "\n".join(out)
 
@@ -288,11 +288,11 @@ def builder_html(data: dict, featured_label: str, pictures: dict, package_cards:
         return option("checkbox", "extras", e["id"], e["label"], _plus(e["price"]), tail=tail)
 
     steps["extras"] = (
-        '<div class="builder-options">'
+        '<div class="builder-options builder-options--extras">'
         + option("checkbox", "filters", "on", data["filters"]["label"], _plus(data["filters"]["price"]),
                  extra_cls=" builder-option--switch", attrs=' role="switch"')
+        + "".join(extra_opt(e) for e in data["extras"])
         + "</div>\n"
-        '<div class="builder-options">' + "".join(extra_opt(e) for e in data["extras"]) + "</div>\n"
         '<p class="builder-included">Receive photos by email or text: included with every booth</p>')
 
     steps["summary"] = (

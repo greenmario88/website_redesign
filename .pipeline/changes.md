@@ -288,3 +288,58 @@ Mutation checks, run on a scratch copy of the project (real files verified uncha
 - Logo wordmark derivatives: pixel-identical to the committed ones (max diff 0 at all 4 files); +44/+32 bytes each from the stamp; all far under 400 KiB.
 - JS 9,584 + 15,539 = 25,123 B (28,672 budget).
 - Screenshots: `/private/tmp/claude-501/s/994574292765/scratchpad/screens-cr3-recheck/`.
+
+## Change request 4: builder refinements
+
+**Status: CR4 complete; passed testing and review.**
+
+**Files changed:** `site_build/render.py` (CTA class `start-card__cta` on the 6 card links; one `.builder-options--extras` container), `site_build/static/css/styles.css` (`html.js .start-card__cta { display: none !important; }`; 3 Extras grid rules), `site_build/static/js/pricing.js` (`backdropChoices` limited by the preset's `backdrop_level`), `site_build/static/js/builder.js` (`visibleTiers`, tier hiding in `renderOptions`, thumbnails unpacked only for visible options), `site_build/templates/pricing.html` (green-screen FAQ, owner-approved wording), `README.md`, tests (`pricing.test.cjs`, `builder.test.cjs`, `test_builder.py`, `test_site_extra.py`), `site/` rebuilt. Not touched: config.py, pricing.py, build.py, content/, scraper/.
+
+**Sizes:** JS 25,790 B (budget 28,672); builder CSS block 10,506 B (12,288); `#builder-data` 6,992 B (8,192, unchanged).
+
+**Tests:** pytest 357 passed (about 38 s); node 44 passed. Two builds byte-identical and equal to `site/`. The oracle (CR4-6.5) was not regenerated here; left to the Tester.
+
+**Live check** (headless Chrome 158, temporary profile, own server on :8123, nothing submitted):
+- CTAs, JS on (1366 and 390): all 6 `display: none`; Tab never lands on a CTA; no AX link named Free Consultation / Book Now inside `#step-start`; header, Summary and CTA band links go to `/get-in-touch/#book`, no target. JS off: all 6 visible, reachable by Tab, present in the AX tree.
+- Extras at 390, 639, 640, 768, 900, 1024, 1366: 1 column at 390 and 639, 2 columns from 640; equal widths (within 0.5px), rows aligned, min height at least 49px; Tab order Filters, Live gallery, Slideshow, Screens, Virtual props, Survey at every width.
+- **STOP: focus ring is clipped.** `.builder__viewport` (`overflow: hidden`) is flush with the options, so the outer 6px of the 3px ring plus 3px offset is clipped on the outer side: left edge for left-column options, right edge for right-column options, both sides at 390 and 639. This is measured at every width. Screenshot: `/private/tmp/claude-501/s/994574292765/scratchpad/screens-cr4/STOP-extras-focus-ring-clipped-1366.png` (also `extras-390.png`, `extras-640.png`, `extras-900.png`, `extras-1366.png`). The same flush edge applies to every other step's option grid, so it predates CR4. Viewport overflow was not changed.
+- Backdrops per start: visible ids and tier titles match CR4-4.2 exactly for all 7 (4/10/17/24/25/24/25). "No backdrop" only for Build your own, "You provide the backdrop" for YOUR Booth. No checked hidden radio. Arrow keys at Gold visit only visible options and wrap. Ready-Set-Booth + Barn Door $350; YOUR Booth + Green Screen $250.
+- Thumbnail requests: none before step 3. Bronze 3, Silver 9, Gold 16, Platinum 23, no out-of-tier request and no Platinum thumbnail for Gold; the counts are one below the visible total for some starts (a thumbnail not requested yet, likely lazy loading) and stay inside the limits. Bronze then Platinum on one page: Platinum thumbnails load after the switch. No-JS: 0 backdrop requests.
+- Totals: Gold $800 (Gold package price); Gold at 5h $935 (Custom build: based on Gold); Platinum + Green Screen $1000 (package); Ready-Set-Booth + Barn Door $350; Build your own + 2h + Green Screen + Photo $300. Not checked in the browser: the visible backdrop count for Gold at 5h (my script measured it from a hidden step); the node tests cover it.
+- Switching: Platinum + Green Screen, then Gold: $800 Gold package, stage Antique White Wood, live region "Total $800. You save $90 (about 10%) with the Gold package.", step 3 shows Bronze, Silver, Gold only, checked radio is Antique White Wood.
+- CLS: 0 at 390 with JS on and off, and 0 at 1366 JS off. 1366 JS on: 0.083 from 5 shifts (the web-font swap pattern; the unmodified baseline bbd4d7c shows the same 5 shifts, total 0.102).
+- Other screenshots in `/private/tmp/claude-501/s/994574292765/scratchpad/screens-cr4/`.
+
+**Deviation:** the spec's `test_extras_grid` asks for no `order:` in the whole builder CSS block, but an existing unrelated rule (`.builder__total` on mobile) already uses `order:`. The test checks the extras rules only for `order:` and the whole block for `grid-auto-flow`.
+
+## Testing: Change request 4
+
+**Result: all checks passed. One real bug found and fixed (focus ring clipping). pytest 359 passed, node 44 passed. Two builds byte-identical and equal to `site/`.**
+
+**Fix: focus rings clipped by `.builder__viewport` (pre-existing, found by the coder).** `site_build/static/css/styles.css`: `.builder__viewport { touch-action: pan-y; overflow: hidden; padding: 6px; margin: -6px; }` (6px = 3px ring + 3px offset; the negative margin keeps every option in place; `overflow: hidden` stays so the slide is still clipped). `site/` rebuilt. New test `test_builder.py::test_viewport_keeps_focus_rings_inside_the_clip`. CR4 addendum added to spec.md. Builder CSS block is under the 12,288 B budget.
+- Before: 69 of 100 focusable controls clipped by 6px at 390 and 1366 (every step except the hours slider).
+- After (every focusable control in steps 2 to 6, tested by focusing each one): 0 clipped at 390, 639, 640, 900 and 1366. Step 1 (slider) unchanged. Step 0 (start cards): card edges sit 6px inside the viewport clip at 639 and 1366 (card left 26 vs viewport 20, right 613 vs 619).
+- Slide animation: mid-animation the entering step extends past the viewport edge while `document.scrollWidth` stays equal to the window width (390 and 1366), so it is still clipped and nothing overflows. No horizontal page overflow at any width or step.
+- Screenshots: `/private/tmp/claude-501/s/994574292765/scratchpad/screens-cr4-test/` (`PRE-fix-step{3,5}-{390,1366}.png`, `POST-fix-step{3,5}-{390,639,640,900,1366}.png`, `RING-post-*`).
+
+**Oracle (CR4-6.5), regenerated at `/private/tmp/claude-501/s/994574292765/scratchpad/oracle/`:** preset domain is the cumulative tier list only. Spec domain: 1,412,160 states, 0 mismatches (total and mode), 0 normalize diffs. Broader domain (custom also with untouched hours/backdrop/guest photos and empty capture): 1,619,136 states, 0 mismatches. Out-of-tier checks (209): every out-of-tier id on each preset normalizes to `backdrop: null`, `missing` includes `backdrop`, never package mode, even unnormalized; `own` on a package is ignored; `backdropChoices` exact for the 4 presets. `extra.cjs` updated for CR4 (gold choices, Gold with filters off at 5h is +$45): OK.
+
+**Browser checks (own server :8791, Chrome 158 headless, nothing submitted):**
+- Card CTAs: JS on, 6 `display: none`, 0 boxes, Tab never lands on one (1366 and 390), AX tree has only the header Book Now and CTA band Free Consultation. JS off, 6 visible, all tabbed onto, 8 AX links.
+- Booking links (every page; JS / no JS), Book Now + Free Consultation: `/` 3+0 / 3+0; `/pricing/` 2+1 / 4+5; `/services/` 1+2 / 1+2; `/about-us/`, `/get-in-touch/`, `/404.html` 1+0 / 1+0. All go to `/get-in-touch/#book`, no `target` (FAQ link too).
+- Extras at 390, 639, 640, 768, 900, 1024, 1366: 1 column up to 639, 2 from 640; equal widths; rows aligned; min height 49px or more; Tab order Filters, Live gallery, Slideshow, Screens, Virtual props, Survey at every width.
+- Backdrops per start (ids exact, tiers shown): Bronze 4, Silver 10, Gold 17, Platinum 24, Build your own 25 (with No backdrop), Ready-Set-Booth 24, YOUR Booth 25 ("You provide the backdrop"). No checked hidden radio.
+- Gold at 5h: exactly 17 backdrops, tiers bronze/silver/gold, $935 "Custom build: based on Gold". Arrow keys at Gold visit only the 17 and wrap.
+- Thumbnails: no out-of-tier request at any start (Bronze 3, Silver 9, Gold 16, Platinum 23; one fewer than visible because the default Antique White Wood image was already loaded by the stage). Bronze then Platinum: 20 new thumbnails load after the switch, 7 of them Platinum. No JS: 0 backdrop requests.
+- Start switching: Platinum + Green Screen $1000, then Gold: $800 Gold package price, live region "Total $800. You save $90 (about 10%) with the Gold package.", Gold shows Bronze/Silver/Gold only, Antique White Wood checked.
+- FAQ green-screen paragraph matches the spec exactly in `site/pricing/index.html`; "in a custom build" absent. No "overlay" or "photo option" in visible text, alt or aria on any page, JS on or off.
+- Totals: Gold $800; Gold at 5h $935; Platinum + Green Screen $1000 (package); Bronze $400 with 4 backdrops and no Silver+; Ready-Set-Booth + Barn Door $350; YOUR Booth + Green Screen $250; Build your own + 2h + Green Screen + Photo $300.
+- CLS at 1366 with JS on: 0.007 (3 runs; one shift of 0.0069 on `.pricing-grid`), 0.000 with fonts blocked, so the shift is the web-font swap. 0 at 390 JS on and off, and at 1366 JS off. (The coder's 0.083 and 0.102 baseline was not reproduced; the cause, font swap, is confirmed.)
+- Other screenshots: `backdrop-*-1366.png`, `total-*.png`, `switch-platinum-green-to-gold-1366.png`, `extras-390.png`, `extras-900.png` in the same folder.
+
+### Tidy-up after CR4 review
+
+- `site_build/tests/js/pricing.test.cjs` test 35: the loop now starts from each "from" preset (`startState(from)`, backdrop forced to green-screen), normalizes it with `start: to`, asserts the carried backdrop is null or valid for `to`, then asserts the `to` start state itself is independent of it.
+- `site_build/tests/test_builder.py` `test_backdrop_tier_limit_hooks`: regex guard for `show(t, has(tiers, t.getAttribute('data-level')))` inside the `.backdrop-tier` loop. Verified it fails when `has` is negated.
+- Stale "STOPPED" status line for CR4 replaced with "complete; passed testing and review".
+- No production code or `site/` output changed. pytest 359 passed; node 44 passed.

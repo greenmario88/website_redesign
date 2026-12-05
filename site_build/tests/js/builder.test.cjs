@@ -52,3 +52,11 @@ test('hoursValueText', () => {
   assert.equal(v('gold', 2), '2 hours, \u2212$55');
   assert.equal(B.hoursValueText(P, data, P.startState(data, 'custom')), 'Not chosen yet');
 });
+
+test('visibleTiers', () => {
+  const all = ['bronze', 'silver', 'gold', 'platinum'];
+  assert.deepEqual(B.visibleTiers(P, data, 'bronze'), ['bronze']);
+  assert.deepEqual(B.visibleTiers(P, data, 'silver'), ['bronze', 'silver']);
+  assert.deepEqual(B.visibleTiers(P, data, 'gold'), ['bronze', 'silver', 'gold']);
+  ['platinum', 'custom', 'ready-set-booth', 'your-booth'].forEach((id) => assert.deepEqual(B.visibleTiers(P, data, id), all, id));
+});

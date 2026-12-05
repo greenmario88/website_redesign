@@ -119,6 +119,7 @@ def test_validate_passes_on_real_config():
     lambda d: d["extras"][0].update(price=1.5),
     lambda d: _inst(d, "your-booth")["included"].update(overlay="ghost"),
     lambda d: d.update(levels=["bronze", "silver"]),
+    lambda d: _preset(d, "gold")["state"].update(backdrop="green-screen"),
     lambda d: _preset(d, "silver").update(backdrop_level="diamond"),
     lambda d: _inst(d, "ready-set-booth")["included"].update(backdrop_level="diamond"),
 ])
@@ -521,6 +522,98 @@ def test_faq_updates(site_dirs):
     for t in ("2 to 6 hours", "$45 per extra hour", "adds $100", "Use the builder above", "photo template",
               "What capture types are there?"):
         assert t in faq, t
+    assert ("It is included in the Platinum package, and it costs $100 when you build your own or choose it "
+            "for a Ready-Set-Booth or YOUR Booth.") in faq
+    assert "in a custom build" not in faq
+
+
+def test_card_ctas_hidden_with_js_shown_without(site_dirs):
+    s = soup(site_dirs, PAGE)
+    ctas = s.select("#step-start .start-card__cta")
+    assert len(ctas) == 6
+    for a in ctas:
+        assert a.name == "a" and a.parent.name == "article" and "start-card" in a.parent["class"]
+        assert a["href"] == "/get-in-touch/#book"
+        for attr in ("target", "aria-hidden", "tabindex"):
+            assert not a.has_attr(attr), attr
+    assert len(config.PACKAGE_CARDS) == 4
+    for a in ctas[:4]:
+        assert a.get_text(strip=True) == "Free Consultation" and "btn--secondary" in a["class"]
+    for a in ctas[4:]:
+        assert a.get_text(strip=True) == "Book Now" and "btn--primary" in a["class"]
+    others = (s.select(".site-header a.btn--primary") + s.select("#step-summary a.btn--primary")
+              + s.select(".cta-band a")
+              + [a for a in s.find_all("a", href=True) if a.get_text(strip=True) == "Book a free consultation"])
+    assert others
+    for a in others:
+        assert "start-card__cta" not in a.get("class", [])
+    assert len([a for a in s.find_all("a") if "start-card__cta" in a.get("class", [])]) == 6
+    css = (site_dirs / "assets/css/styles.css").read_text(encoding="utf-8")
+    m = re.search(r"html\.js \.start-card__cta\s*\{([^}]*)\}", css)
+    assert m and "display: none !important" in m.group(1)
+    assert css.count("start-card__cta") == 1
+    nojs = re.search(r"html:not\(\.js\) \.js-only[^{]*\{", css).group(0)
+    assert "start-card__cta" not in nojs
+
+
+def test_extras_grid(site_dirs):
+    s = soup(site_dirs, PAGE)
+    boxes = s.select("#step-extras .builder-options")
+    assert len(boxes) == 1
+    box = boxes[0]
+    assert box["class"] == ["builder-options", "builder-options--extras"]
+    opts = box.find_all("label", class_="builder-option", recursive=False)
+    assert [o.find("input")["value"] for o in opts] == ["on"] + [e["id"] for e in config.BUILDER["extras"]]
+    assert opts[0].find("input").get("role") == "switch"
+    inc = s.select_one("#step-extras .builder-included")
+    assert inc is not None and box not in inc.parents
+    css = (site_dirs / "assets/css/styles.css").read_text(encoding="utf-8")
+    block = css[css.index("/* Builder */"):css.index("/* Motion */")]
+    assert _decls(block, ".builder-options--extras")["align-items"] == "stretch"
+    assert re.search(r"@media \(min-width: 640px\) \{ \.builder-options--extras \{ grid-template-columns: "
+                     r"repeat\(2, minmax\(0, 1fr\)\); \}", block)
+    assert _decls(block, ".builder-options")["grid-template-columns"] == "1fr"
+    assert _decls(block, ".builder-option")["min-height"] == "44px"
+    # The spec asks for no `order:` in the whole block, but an unrelated existing rule (.builder__total, mobile
+    # sticky bar) already uses `order:`. The check is therefore scoped to the extras rules (reported as a deviation).
+    extras_rules = "\n".join(ln for ln in block.splitlines() if "builder-options--extras" in ln)
+    assert extras_rules and "grid-auto-flow" not in block and "order:" not in extras_rules
+
+
+def test_viewport_keeps_focus_rings_inside_the_clip(site_dirs):
+    """The viewport clips the step slide (overflow hidden). Its padding must be at least the focus ring (3px outline
+    + 3px offset) so ring edges at the grid edges are not cut, and an equal negative margin keeps options in place."""
+    css = (site_dirs / "assets/css/styles.css").read_text(encoding="utf-8")
+    block = css[css.index("/* Builder */"):css.index("/* Motion */")]
+    vp = _decls(block, ".builder__viewport")
+    assert vp["overflow"] == "hidden"  # the slide animation is still clipped
+    opt = _decls(block, ".builder-option")
+    ring = re.search(r"\.builder-option:has\(input:focus-visible\)\s*\{([^}]*)\}", block).group(1)
+    width = int(re.search(r"outline:\s*(\d+)px", ring).group(1))
+    offset = int(re.search(r"outline-offset:\s*(\d+)px", ring).group(1))
+    need = width + offset
+    pad = re.fullmatch(r"(\d+)px", vp["padding"])
+    mar = re.fullmatch(r"-(\d+)px", vp["margin"])
+    assert pad and mar, vp
+    assert int(pad.group(1)) >= need and int(mar.group(1)) == int(pad.group(1))
+    assert opt["min-height"] == "44px"
+
+
+def test_backdrop_tier_limit_hooks(site_dirs):
+    js = (site_dirs / "assets/js/builder.js").read_text(encoding="utf-8")
+    assert "function visibleTiers" in js
+    assert "'.builder-option--thumb:not([hidden]) .backdrop-thumb template'" in js
+    assert "$$('.backdrop-thumb template')" not in js
+    body = js[js.index("function chooseStart"):]
+    body = body[:body.index("\n  }\n")]
+    assert "P.startState(data, id)" in body
+    assert re.search(
+        r"\$\$\('\.backdrop-tier'\)\.forEach\(function \(t\) \{\s*"
+        r"show\(t, has\(tiers, t\.getAttribute\('data-level'\)\)\);", js)
+    pj = (site_dirs / "assets/js/pricing.js").read_text(encoding="utf-8")
+    pb = pj[pj.index("function backdropChoices"):]
+    pb = pb[:pb.index("\n  }\n")]
+    assert "backdrop_level" in pb
 
 
 # ---- scripts and image ----

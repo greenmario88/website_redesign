@@ -1,6 +1,6 @@
 # Spec: Pricing page "Build & Price" package builder
 
-> **Read "Change request 3: builder revisions" at the end of this file first.** Where it conflicts with any earlier section (owner rules, planner decisions, §1–§12, Review-fix requirements), Change request 3 wins. All of its questions have been answered by the owner.
+> **Read "Change request 4: builder refinements" at the end of this file first, then "Change request 3: builder revisions".** Where Change request 4 conflicts with anything earlier (including Change request 3, CR3-18 and CR3-19), Change request 4 wins. Where Change request 3 conflicts with anything before it (owner rules, planner decisions, §1–§12, Review-fix requirements), Change request 3 wins. All of their questions have been answered by the owner.
 
 Branch `feature/package-builder` (based on `feature/modern-redesign`, PR #2). Replaces the body of `/pricing/` with a step-by-step builder (carousel) plus static package information. All prices and rules live in one place: `site_build/config.py`.
 
@@ -1735,3 +1735,421 @@ The live check found that the booth's base covers the first letters of the print
 **D. Approved deviations from this spec.**
 - Slider: the added `pointerup` listener on the range input (touch taps on the thumb fire no click or input in Chrome). Owner-approved.
 - Stage layout: `.stage__photo` is a flex container with `height: auto` photos (`.stage__art` is the photo's own box) instead of a fixed-size cover image, so banner percentages map to the photo. Owner-approved.
+
+---
+
+## Change request 4: builder refinements
+
+> **This section supersedes every earlier section where they conflict**: owner rules, planner decisions, §1–§12, Review-fix requirements and Change request 3 (including CR3-18 and CR3-19). Everything earlier that it does not contradict still applies, including CR3-18 (banner layer) and CR3-19 A–D (lazy templates, budgets, hardening, approved deviations).
+
+Baseline: branch `feature/package-builder` at `bbd4d7c`, clean tree. The current code is the reference for every "unchanged" below.
+
+### Open questions
+
+None. Items 1–4 are owner decisions. Where the owner asked the planner to choose (where the tier rule lives, how the CTAs are hidden, the Extras grid and its keyboard order, wording), the choice and the reason are given below and marked **(P)**.
+
+### CR4-0. Owner decisions (requirements)
+
+- **O1. Card CTAs.** Remove the "Free Consultation" (4 package cards) and "Book Now" (2 Instant Book cards) buttons from the step-1 cards when JS is on. Keep them on the cards when JS is off. The header "Book Now", the Summary step's "Book Now", the CTA band's "Free Consultation" and the FAQ's "Book a free consultation" link stay. Every remaining Book Now / Free Consultation link still goes to `/get-in-touch/#book` with no `target`.
+- **O2. Extras layout.** Every Extras option (the filters switch and all 5 extras) sits in two equal columns on tablet and desktop and in one column on narrow phones, with equal widths, aligned edges and aligned rows even when text wraps. Focus rings, 44px or larger touch targets and a sensible keyboard order are kept.
+- **O3. Backdrop tier limit.** For a package start, the Backdrop step shows only the backdrops at or below that package's tier:
+  - Bronze: the 4 Bronze backdrops.
+  - Silver: Bronze + Silver (10).
+  - Gold: Bronze + Silver + Gold (17).
+  - Platinum: all 24, including Green Screen.
+
+  Higher-tier backdrops are hidden (not greyed out), so a package can no longer add one for $100. Tier headings with no visible backdrops are hidden too. Build your own still shows all 24 plus "No backdrop". Ready-Set-Booth and YOUR Booth are unchanged: all 24 backdrops, +$100 for any backdrop that is not included, and YOUR Booth keeps "You provide the backdrop".
+- **O4. Tests** as listed in CR4-6.
+
+### CR4-1. Earlier text that is superseded
+
+- **D4:** "A backdrop above the level is a change" no longer applies. Such a backdrop is not offered to a package (CR4-4). A changed package ("Custom build: based on <package>") can now only come from hours, capture types, Guest Photos, filters or extras.
+- **§6 step-3 row and CR3-10:** the hiding mechanism is unchanged (options not in `backdropChoices` are `hidden` and `disabled`). What changes is `backdropChoices` for presets (CR4-4), and whole tiers are now hidden as well (CR4-4.3).
+- **CR3-5 example** "Gold + `wedding-courtyard`: 5 → '+$45'" is replaced by "Gold with filters off: 5 → '+$45'" (CR4-6.1, case 28).
+- **CR3-8:**
+  - "The CTAs stay, so the booking-CTA counts on /pricing/ stay at (4 Book Now, 5 Free Consultation)" is replaced by CR4-2. The counts are now 4/5 without JS and 2/1 with JS.
+  - "Keyboard: … Tab moves to the toggle and the CTA" now reads "Tab moves to the toggle (shown with JS below 900px)". With JS there is no CTA in the cards.
+  - "Card click: if the target is not inside `a, button, input, label` …": the code stays as it is. With JS on there is no visible card link, so in practice the exclusion now protects only the toggle, the radio and the title label.
+  - The no-JS list ("all 6 cards in full, with ribbon, badges, every feature line and the CTAs") is unchanged and still true.
+- **CR3-11, step 6:** the filters switch and the extras now share one container (CR4-3). The order is unchanged: filters first, then the extras, then the static "Receive photos by email or text" line.
+- **CR3-15:** "`test_site_extra.py::test_booking_cta_counts`: pricing stays `(4, 5)`" is replaced by CR4-6.4. Cases 6, 7, 20, 21, 21b, 28 and 31 of `pricing.test.cjs` change as in CR4-6.1.
+- **CR3-17:**
+  - "JS mobile: tapping the CTA or toggle does not select" becomes "tapping the toggle does not select; no CTA is shown".
+  - "Backdrops: Gold + a Platinum backdrop → $890 custom" becomes "Gold shows no Platinum tier and no Platinum backdrop".
+- **CR3-19 A:** "clones all thumbnail templates on the first visit to step 3" becomes "clones the thumbnail templates of the visible options each time step 3 is shown" (CR4-4.3). A hidden thumbnail is never cloned, so it is never requested.
+- **CR3-7 FAQ "Do you offer a green screen?"**: new answer in CR4-5.
+
+### CR4-2. Card CTAs: hidden with JS, shown without (O1)
+
+**Approach (P).** Keep the single copy of the card markup and hide the CTA with CSS keyed on `html.js`. The `js` class is added in `<head>` before first paint (`base.html`), so there is no layout shift. This is the same mechanism as the existing `html:not(.js) .js-only` rule, inverted.
+
+`display: none` removes the element from rendering. That takes it out of the tab order and out of the accessibility tree, so it is not merely visually hidden. Do not use `.visually-hidden`, `opacity`, `aria-hidden` or `tabindex="-1"` instead.
+
+**`site_build/render.py`:**
+- `package_cards_html`: the CTA becomes `<a class="btn btn--secondary start-card__cta" href="{BOOK_HREF}">Free Consultation</a>`.
+- `instant_cards_html`: the CTA becomes `<a class="btn btn--primary start-card__cta" href="{BOOK_HREF}">Book Now</a>`.
+- Nothing else in the cards changes: same position (last child of the `article`), same text, same href.
+- No other element gets `start-card__cta`. The header CTA, `#step-summary a.btn--primary`, the CTA band and the FAQ link stay as they are.
+
+**`site_build/static/css/styles.css`:** in the `/* Builder */` block, directly after the `html:not(.js) .js-only, …` rule (line 233), add:
+
+```css
+html.js .start-card__cta { display: none !important; }
+```
+
+- `!important` matches the neighbouring no-JS rule and beats `.btn { display: inline-flex }` and `.price-card .btn`.
+- No other rule may mention `.start-card__cta`.
+- Do not add it to the `html:not(.js)` rule.
+
+**`builder.js`:** no change.
+
+**Accepted edge (no code):** if JS is on but `builder.js` fails to start (for example `CPPricing` is missing), the cards show without CTAs. The header "Book Now" and the CTA band "Free Consultation" are still on the page. Hiding the CTAs only after `builder.js` starts would cause a layout shift, so it is not done.
+
+**Resulting booking-link counts on /pricing/:**
+
+| View | Book Now | Free Consultation | Which links |
+|---|---|---|---|
+| No JS | 4 | 5 | header, 2 instant cards, Summary (in the static HTML, inside a `hidden` step) / 4 package cards, CTA band |
+| JS | 2 | 1 | header, Summary / CTA band |
+
+The FAQ's "Book a free consultation" link is counted separately (`test_faq_consultation_link`) and is unchanged. All other pages are unchanged.
+
+### CR4-3. Extras step layout (O2)
+
+**`site_build/render.py`**, `steps["extras"]`: replace the two `.builder-options` containers with one:
+
+```python
+steps["extras"] = (
+    '<div class="builder-options builder-options--extras">'
+    + option("checkbox", "filters", "on", data["filters"]["label"], _plus(data["filters"]["price"]),
+             extra_cls=" builder-option--switch", attrs=' role="switch"')
+    + "".join(extra_opt(e) for e in data["extras"])
+    + "</div>\n"
+    '<p class="builder-included">Receive photos by email or text: included with every booth</p>')
+```
+
+This gives 6 options in DOM order: All 6 filters, Live gallery, Live slideshow gallery, Customized screens, Virtual props, Survey mode.
+
+**`site_build/static/css/styles.css`:** directly after the two existing `.builder-options` rules (lines 281–282), add:
+
+```css
+.builder-options--extras { align-items: stretch; }
+.builder-options--extras > .builder-option { min-width: 0; }
+@media (min-width: 640px) { .builder-options--extras { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+```
+
+- **Breakpoint (P):** 640px, the existing tablet breakpoint and the one `.builder-options` already uses. Below 640px the inherited `grid-template-columns: 1fr` gives one column.
+- **Equal widths (P):** `minmax(0, 1fr)` rather than `1fr`. A plain `1fr` track has a min-content minimum, so a long label can make one column wider than the other.
+- **Aligned rows:** a grid row is as tall as its tallest item, and `align-items: stretch` makes both items in a row fill it. Top and bottom edges therefore line up when a label, price or the slideshow note wraps. Left and right edges line up because they are grid tracks.
+- Keep every existing `.builder-option` rule: `min-height: 44px`, the `:has(input:focus-visible)` ring with `z-index: 1`, and the checked and disabled styles.
+- Do not change the other steps' `.builder-options` containers.
+- **Keyboard order (P): row by row.** This is DOM order, with no `grid-auto-flow` or `order`: Filters → Live gallery, then Slideshow → Screens, then Virtual props → Survey. Why:
+  - Tab order equals the visual left-to-right, top-to-bottom reading order (WCAG 1.3.2 and 2.4.3).
+  - The sequence is identical in the one-column phone layout.
+  - Column-by-column would need `grid-auto-flow: column` with a fixed row count. Then DOM order and visual order would differ, and the layout would break if the number of extras changed.
+
+  Disabled "Included" checkboxes (Instant Book's Live gallery) are skipped by Tab natively, as today.
+- **Focus-ring check:** `.builder__viewport` has `overflow: hidden`. In the browser check (CR4-7), confirm that the 3px ring with its 3px offset is fully visible on a left-column and a right-column option at 640, 900 and 1366. If the viewport clips it, STOP and report with a screenshot. Do not change the viewport overflow on your own.
+
+### CR4-4. Backdrop tier limit for packages (O3)
+
+#### CR4-4.1 Where the rule lives (P)
+
+The rule lives in the pricing engine, in `CPPricing.backdropChoices`, and it reads the existing preset key `backdrop_level` from `BUILDER`. No new config key is added. Why:
+- `backdrop_level` already means "the highest tier this package includes".
+- `validate_builder` already checks that it is a known level, that at least one backdrop uses it, and that the preset's default backdrop is within it. So every package always has at least one choice, and its default is always a choice.
+- A second key would duplicate it and could disagree with it.
+- Instant Book entries keep `included.backdrop_level`, a different key that `backdropChoices` does not read, so Ready-Set-Booth and YOUR Booth are unaffected.
+
+`backdropChoices` is the single place that decides what each start offers. `normalize`, `builder.js` (hide and disable) and the tests all go through it.
+
+#### CR4-4.2 `site_build/static/js/pricing.js`
+
+Replace `backdropChoices` with:
+
+```js
+function backdropChoices(d, id) {
+  var p = preset(d, id), top = p ? d.levels.indexOf(p.backdrop_level) : -1;
+  return d.backdrops.filter(function (b) {
+    if (b.id === 'own') return has(d.own_backdrop_starts, id);
+    return !p || d.levels.indexOf(b.level) <= top;
+  }).map(function (b) { return b.id; });
+}
+```
+
+It returns ids in config order. For `custom`, the instant starts and `null`, the result is unchanged.
+
+| Start | `backdropChoices` |
+|---|---|
+| `bronze` | the 4 bronze ids |
+| `silver` | bronze + silver (10) |
+| `gold` | bronze + silver + gold (17) |
+| `platinum` | all 24 priced ids |
+| `custom` | `own` + all 24 |
+| `ready-set-booth` | all 24 |
+| `your-booth` | `own` + all 24 |
+
+**Rule for an out-of-tier backdrop on a package: ignored, never priced.** `normalize` already sets a backdrop that is not in `backdropChoices` to `null`, so it becomes "not chosen" and `missing` includes `backdrop`. This is the same treatment `own` gets on a package today (case 16).
+- `quote`, `isPackagePrice`, `alacarteTotal`, `optionPrice` and `summaryText` are unchanged. As today, they expect a normalized state, and `builder.js` always passes one.
+- `isPackagePrice` keeps its `backdropIncluded` check as a guard.
+- The limit depends on the start, not on the price mode: a changed Gold (for example 5 hours) still offers only the 17 backdrops.
+
+**`site_build/pricing.py`, `config.py` and `#builder-data`:** no change. The existing checks already guarantee what the rule needs (see CR4-4.1). `pricing.py` has no backdrop-choice logic to mirror.
+
+#### CR4-4.3 `site_build/static/js/builder.js`
+
+1. **New pure helper**, defined beside `hoursValueText` and exported under node in the same `module.exports` object:
+
+   ```js
+   /* Levels (in data.levels order) that have at least one backdrop the start offers. */
+   function visibleTiers(P, data, start) {
+     var ok = P.backdropChoices(data, start);
+     return data.levels.filter(function (lv) {
+       return data.backdrops.some(function (b) { return b.level === lv && has(ok, b.id); });
+     });
+   }
+   ```
+
+   `has` is currently defined after the node export. Use `ok.indexOf(b.id) !== -1` inside the helper, or move `has` above the export.
+2. **`renderOptions`:** in the existing `$$('.backdrop-tier').forEach(...)` loop, also call `show(t, has(tiers, t.getAttribute('data-level')))`, where `tiers = visibleTiers(P, data, st)` is computed once before the loop. This hides the whole tier: its title, its note and its grid. Hiding and disabling each option stays exactly as it is.
+3. **Lazy thumbnails, `goTo`:** inside the existing `if (IDS[i] === 'backdrop')`, replace `$$('.backdrop-thumb template').forEach(unpack)` with:
+
+   ```js
+   $$('.builder-option--thumb:not([hidden]) .backdrop-thumb template').forEach(unpack);
+   ```
+
+   - It runs on every entry to step 3, before the step is unhidden, as today.
+   - A thumbnail that is already unpacked has no template left, so it is not touched again.
+   - The start can only change on step 1, so the visible set is final when step 3 opens. After switching from Bronze to Platinum, the next entry to step 3 unpacks only the newly visible thumbnails.
+   - Hidden thumbnails are never cloned, so they are never requested.
+4. **Start switching:** no change. `chooseStart` replaces the whole state with `P.startState(data, id)` (D12) and never carries the old backdrop over. Every preset and Ready-Set-Booth default is `antique-white-wood` (Bronze), which every package offers, and `validate_builder` enforces this for presets.
+   - Example: Platinum with Green Screen, then Gold, gives Gold with Antique White Wood at the $800 package price.
+   - The stage crossfades from Green Screen to Antique White Wood.
+   - The forced live announcement is "Total $800. You save $90 (about 10%) with the Gold package."
+5. **Keyboard in the picker:** no new code. Options a start does not offer are `hidden` (`display: none`) and `disabled`, so native radio-group arrow keys skip them. No key handlers are added.
+6. **Unchanged:**
+   - Tier notes: "Included in <Label>" now appears on every visible tier of a package, because every visible backdrop is included.
+   - Stage: only the chosen backdrop is cloned, and it is always one the start offers.
+   - Live region: choosing a backdrop within a package changes neither the total nor the mode, so nothing is announced, as today.
+   - Summary and "Copy my build": in package mode the backdrop line is "Included". In a changed package it shows the à la carte $100 as part of the à la carte sum, as today.
+   - Option price texts: every visible package backdrop reads "Included".
+
+#### CR4-4.4 Markup and no-JS
+
+`render.py` is unchanged for the picker: all 25 backdrop radios, the 4 tiers and the 48 templates stay in the static HTML (CR3-19 A). Without JS, step 3 is `hidden` and nothing is requested.
+
+### CR4-5. Wording
+
+**Cards: verified accurate, no change.**
+- Bronze: "Choice of 4 Bronze Level Backdrops" (4 shown).
+- Silver: "Choice of Silver or Below Level Backdrop" (10).
+- Gold: "Choice of Gold or Below Level Backdrop" (17).
+- Platinum: "Choice of Any Level Backdrop (Including Green Screen)" (24).
+- Ready-Set-Booth: "Choice of any Bronze Level Backdrop" describes the included choice. Other backdrops stay available at +$100, which is unchanged.
+- YOUR Booth: "You provide: Backdrop" is unchanged.
+
+**FAQ "Do you offer a green screen?" (`site_build/templates/pricing.html`).** Replace the answer with exactly:
+
+> `<p>Yes. Green screen is one of our backdrop options. It is included in the Platinum package, and it costs $100 when you build your own or choose it for a Ready-Set-Booth or YOUR Booth.</p>`
+
+Why: the old text, "($100 in a custom build)", now misleads. The builder labels a changed package "Custom build: based on <package>", so the old text reads as if any package could add green screen for $100, which is no longer possible. The new text states only decided facts: $100 à la carte (R1), included in Platinum (O8), and Instant Book unchanged (O3).
+
+**Other text checked; no further change.** A search of templates, config, render, JS and README for "upgrade", "any backdrop", "any level", "$100" and "level backdrop" found no other text implying a package backdrop upgrade. The "Custom builds are 2 to 6 hours" FAQ is about hours only.
+
+**`README.md`, "Pricing builder" subsection:**
+- Replace line 89 ("Tiers are cumulative: … every other backdrop is $100.") with:
+
+  > - Tiers are cumulative: Bronze is included in Silver, Silver in Gold, and Gold (plus Green Screen) in Platinum. A package shows only the backdrops at or below its tier (`backdrop_level`; enforced by `backdropChoices` in `pricing.js`), so a package never adds a higher-tier backdrop. Build your own shows all backdrops plus "No backdrop". Ready-Set-Booth includes one Bronze backdrop and YOUR Booth includes none; on either, any other backdrop is $100.
+- In line 88, replace "all thumbnails on the first visit to step 3" with "the thumbnails the chosen start shows, each time step 3 is shown; hidden thumbnails are never loaded".
+
+### CR4-6. Tests
+
+Prices and ids stay hard-coded where the existing tests hard-code them. All tests must pass on a fresh build and on the committed `site/`, two builds must be byte-identical, and `site/` must be rebuilt and committed.
+
+#### CR4-6.1 `site_build/tests/js/pricing.test.cjs`
+
+Changed cases:
+- **6 (levels).** Rewrite with `idsOf` (defined at the top of the file). For "→ null", assert `st(start, {backdrop: b}).backdrop === null`, `P.missing(data, thatState)` deep-equals `['backdrop']`, and `P.quote(data, thatState).mode !== 'package'`.
+
+  | Start | Backdrops | Result |
+  |---|---|---|
+  | Silver | bronze + silver ids | package 600 |
+  | Silver | gold + platinum ids | → null |
+  | Bronze | bronze ids | package 400 |
+  | Bronze | silver, gold, platinum ids | → null |
+  | Gold | bronze + silver + gold ids | package 800 |
+  | Gold | platinum ids (Green Screen included) | → null |
+  | Platinum | every priced id | package 1000 |
+
+- **7 (Green Screen):** Platinum + `green-screen` → package 1000. Bronze, Silver and Gold + `green-screen` → null, as in case 6.
+- **20:** for each preset and each priced id: if the id is in the preset's cumulative level list, the result is package mode at the preset price; otherwise the normalized backdrop is `null` and `missing` deep-equals `['backdrop']`. Keep the savings-ratio assertions.
+- **21:** the backdrop change step becomes `{ backdrop: P.backdropChoices(data, id).slice(-1)[0] }` for every start. That is `red-rose-wall`, `old-brick-wall`, `sweet-dream-bokeh`, then `green-screen` for Platinum, Ready-Set-Booth and YOUR Booth. The rest is unchanged.
+- **21b:** keep the mutation (every silver backdrop moved to `gold`). Then assert:
+  - `P.backdropChoices(d, 'silver')` deep-equals `idsOf('bronze')`
+  - `P.normalize(d, Object.assign(P.startState(d, 'silver'), { backdrop: first('gold') })).backdrop === null`
+  - `P.backdropChoices(d, 'gold')` includes the first former silver id
+  - `P.backdropIncluded(d, 'gold', <first former silver id>) === true` (kept).
+- **28:** replace `h(st('gold', { backdrop: 'wedding-courtyard' }), 5) === '+$45'` with `h(st('gold', { filters: false }), 5) === '+$45'` (770 → 815). The other lines are unchanged.
+- **31 (full product):**
+  - For the four presets, `bds` becomes the preset's own cumulative list: `LV.slice(0, LV.indexOf(PRE[start][1]) + 1).flatMap((l) => SPEC_TIERS[l])`. `custom`, Ready-Set-Booth and YOUR Booth are unchanged.
+  - Replace `assert.ok(n > 2000000)` with `assert.equal(n, 1412160)`. That is custom 432,000 + presets (4 + 10 + 17 + 24) × 14,400 = 792,000 + Ready-Set-Booth 92,160 + YOUR Booth 96,000.
+  - After the loop, for every preset and every id in `SPEC_ALL` that is not in its `bds`, assert `P.normalize(data, Object.assign(P.startState(data, start), { backdrop: b })).backdrop === null`.
+
+New cases. Append them at the end of the file, after the `SPEC_TIERS` / `SPEC_ALL` constants they use.
+- **33. Exact visible backdrop ids per start.** `P.backdropChoices(data, start)` deep-equals, using the hard-coded `SPEC_TIERS`:
+
+  | Start | Expected |
+  |---|---|
+  | `bronze` | `SPEC_TIERS.bronze` |
+  | `silver` | `SPEC_TIERS.bronze` + `SPEC_TIERS.silver` |
+  | `gold` | bronze + silver + gold |
+  | `platinum` | `SPEC_ALL` |
+  | `custom` | `['own'].concat(SPEC_ALL)` (24 + "No backdrop") |
+  | `ready-set-booth` | `SPEC_ALL` |
+  | `your-booth` | `['own'].concat(SPEC_ALL)` |
+
+  Also assert lengths 4 / 10 / 17 / 24 / 25 / 24 / 25, and that `'green-screen'` is offered only by `platinum`, `custom`, `ready-set-booth` and `your-booth`.
+- **34. Instant Book and Build your own unchanged.**
+  - For every id in `SPEC_ALL`: Ready-Set-Booth total is 250 for Bronze ids and 350 otherwise.
+  - For every id in `SPEC_ALL`: YOUR Booth total is 250, and `own` gives 150.
+  - `P.backdropLabel(data, 'your-booth', 'own') === 'You provide the backdrop'`.
+  - For every id in `SPEC_ALL`, `custom` with the case 8–11 base and that backdrop totals 300, and with `own` it totals 200.
+- **35. Start switching.**
+  - `st('platinum', { backdrop: 'green-screen' })` is package 1000.
+  - For every ordered pair (from, to) of the 7 starts, `P.startState(data, to)`:
+    - has a backdrop in `P.backdropChoices(data, to)`, or `null` for `custom`
+    - deep-equals `P.normalize(data, P.startState(data, to))`, so it is already normalized
+    - for presets, gives package mode at the preset price.
+  - Carrying the old backdrop over is not the switching rule: `P.normalize(data, Object.assign({}, st('platinum', { backdrop: 'green-screen' }), { start: 'gold' })).backdrop === null`.
+
+Unchanged cases: 1–5, 8–19, 22–27, 29, 30 and 32, plus "option price text".
+
+#### CR4-6.2 `site_build/tests/js/builder.test.cjs`
+
+New test **`visibleTiers`**: `B.visibleTiers(P, data, start)` deep-equals:
+- `['bronze']` for `bronze`
+- `['bronze','silver']` for `silver`
+- `['bronze','silver','gold']` for `gold`
+- all four levels for `platinum`, `custom`, `ready-set-booth` and `your-booth`.
+
+#### CR4-6.3 `site_build/tests/test_builder.py`
+
+- **New `test_card_ctas_hidden_with_js_shown_without`:**
+  - Exactly 6 `#step-start .start-card__cta`. Each is an `a` whose parent is an `article.start-card`, with href `/get-in-touch/#book` and no `target`, `aria-hidden` or `tabindex`.
+  - In `PACKAGE_CARDS` order the 4 package cards read "Free Consultation" (`btn--secondary`). The 2 instant cards read "Book Now" (`btn--primary`).
+  - Nothing outside `article.start-card` has `start-card__cta`: check `.site-header a.btn--primary`, `#step-summary a.btn--primary`, `.cta-band a` and the FAQ link.
+  - CSS (`assets/css/styles.css`): `re.search(r"html\.js \.start-card__cta\s*\{([^}]*)\}", css)` matches and contains `display: none !important`. `css.count("start-card__cta") == 1`. The `html:not(.js) .js-only…` rule's selector list does not contain `start-card__cta`.
+- **New `test_extras_grid`:**
+  - `#step-extras` has exactly one `.builder-options`, with classes `builder-options builder-options--extras`.
+  - Its `label.builder-option` children's input values, in order, are `["on"] + [e["id"] for e in config.BUILDER["extras"]]`.
+  - The first child is the `role="switch"` filters input.
+  - `.builder-included` is outside the container.
+  - In the CSS block (`/* Builder */`…`/* Motion */`):
+    - `_decls(block, ".builder-options--extras")["align-items"] == "stretch"`
+    - `re.search(r"@media \(min-width: 640px\) \{ \.builder-options--extras \{ grid-template-columns: repeat\(2, minmax\(0, 1fr\)\); \}", block)` matches
+    - `_decls(block, ".builder-options")["grid-template-columns"] == "1fr"`
+    - `_decls(block, ".builder-option")["min-height"] == "44px"`
+    - no `grid-auto-flow` and no `order:` in the block.
+- **New `test_backdrop_tier_limit_hooks`** (static, on `assets/js/builder.js`):
+  - it contains `function visibleTiers`
+  - it contains `'.builder-option--thumb:not([hidden]) .backdrop-thumb template'`
+  - it does not contain `$$('.backdrop-thumb template')`
+  - the body of `function chooseStart` contains `P.startState(data, id)`.
+
+  On `assets/js/pricing.js`: the body of `function backdropChoices` contains `backdrop_level`.
+- **`test_builder_js_unpacks_templates`:** unchanged. It still requires `if (IDS[i] === 'backdrop')`.
+- **`test_validate_rejects`:** add the mutation `lambda d: _preset(d, "gold")["state"].update(backdrop="green-screen")`.
+- **`test_faq_updates`:** also assert that the FAQ text contains "It is included in the Platinum package, and it costs $100 when you build your own or choose it for a Ready-Set-Booth or YOUR Booth." and does not contain "in a custom build".
+- `test_backdrop_options`, `test_backdrop_images_are_lazy_templates` and `test_banner_template_wrapper_is_the_only_place_for_backdrop_images`: unchanged. The static HTML still has 25 radios and 48 templates.
+
+#### CR4-6.4 `site_build/tests/test_site_extra.py`
+
+**`test_booking_cta_counts`** becomes per page `(book, consult, js_book, js_consult)`. The JS view is `_booking_anchors(...)` minus anchors whose own `class` contains `start-card__cta`.
+
+| Page | No JS | JS |
+|---|---|---|
+| `index.html` | (3, 0) | (3, 0) |
+| `pricing/index.html` | (4, 5) | (2, 1) |
+| `services/index.html` | (1, 2) | (1, 2) |
+| `about-us/index.html` | (1, 0) | (1, 0) |
+| `get-in-touch/index.html` | (1, 0) | (1, 0) |
+| `404.html` | (1, 0) | (1, 0) |
+
+Also assert that no page other than `pricing/index.html` contains a `.start-card__cta`.
+
+`test_booking_links_go_to_book_section` stays as it is: it still checks every booking link, hidden CTAs included, for `/get-in-touch/#book` and no `target`.
+
+`test_build.py::test_pricing_facts` is unchanged and must still pass.
+
+#### CR4-6.5 Independent oracle (tester)
+
+Regenerate the scratch oracle with these changes:
+- The preset backdrop domain is the preset's cumulative tier list only.
+- For every out-of-tier id on a preset, assert that `normalize` gives `backdrop: null` and that `missing` includes `backdrop`.
+- `custom`, Ready-Set-Booth and YOUR Booth domains are unchanged.
+
+Report the new state count and the mismatches (expected 0).
+
+### CR4-7. Browser verification
+
+Run headless Chrome with a temporary profile, at 1366x900 and 390x844 (touch), and at the extra widths listed. Submit nothing.
+
+- **CTAs, JS on:**
+  - For all 6 `.start-card__cta`, `getComputedStyle(el).display === 'none'`.
+  - Tabbing from the Bronze radio through step 1 never focuses a card CTA. At 390 it reaches only radios and toggles.
+  - The CDP `Accessibility.getFullAXTree` has no link named "Free Consultation" or "Book Now" inside `#step-start`.
+  - Header "Book Now", Summary "Book Now" and CTA band "Free Consultation" are present and go to `/get-in-touch/#book`.
+- **CTAs, JS off:** all 6 CTAs are visible (non-zero box), reachable by Tab and present in the AX tree.
+- **Extras:**
+  - At 390 and 639: one column, so all 6 options share the same left x and width.
+  - At 640, 768, 900, 1024 and 1366: two columns. Left and right widths are equal (±0.5px). All left-column options share one left x, and all right-column options share one left x. In each row both options have the same top and height, including the Live slideshow gallery row with its note.
+  - Every option is at least 44px tall.
+  - The focus ring is fully visible (see CR4-3).
+  - Tab order: Filters, Live gallery, Live slideshow gallery, Customized screens, Virtual props, Survey mode.
+- **Backdrops:**
+  - Visible option ids and visible tier titles are exactly as in CR4-4.2 for each of the 7 starts.
+  - Bronze shows only the Bronze title; Silver shows Bronze and Silver; Gold shows three; Platinum, Build your own, Ready-Set-Booth and YOUR Booth show four.
+  - Build your own also shows "No backdrop"; YOUR Booth shows "You provide the backdrop".
+  - Arrow keys in the picker move only through visible options and wrap from the last to the first visible option.
+  - Ready-Set-Booth + Barn Door is $350; YOUR Booth + any backdrop is $250.
+- **Lazy loading:**
+  - Gold, then step 3: no request for any Platinum thumbnail, and at most 17 thumbnail requests.
+  - Bronze, then step 3: at most 4.
+  - Back to step 1, Platinum, then step 3: Platinum thumbnails load now.
+  - No-JS: 0 backdrop requests (CR3-19 A).
+- **Start switching:** Platinum, then Green Screen ($1000 package), then step 1 and Gold. The total is $800 package, the stage shows Antique White Wood, and the live region says "Total $800. You save $90 (about 10%) with the Gold package.". Step 3 then shows no Platinum tier and no checked hidden radio.
+- **CLS:** still 0 at 390 with JS on and off. At 1366 the only shift allowed is the known web-font swap.
+
+### CR4-8. Files and budgets
+
+**Modify:**
+- `site_build/render.py`
+- `site_build/static/js/pricing.js`
+- `site_build/static/js/builder.js`
+- `site_build/static/css/styles.css`
+- `site_build/templates/pricing.html`
+- `README.md`
+- `site_build/tests/js/pricing.test.cjs`
+- `site_build/tests/js/builder.test.cjs`
+- `site_build/tests/test_builder.py`
+- `site_build/tests/test_site_extra.py`
+- `site/` (rebuild with `python -m site_build`)
+- `.pipeline/changes.md`
+
+**Do not modify:** `site_build/config.py`, `site_build/pricing.py`, `site_build/build.py`, `content/`.
+
+**Budgets are unchanged (CR3-19 B):** JS ≤ 28,672 B, builder CSS block ≤ 12,288 B, `#builder-data` ≤ 8,192 B (unchanged bytes expected). If a budget is exceeded, STOP and report.
+
+**`.pipeline/changes.md`:** append a "Change request 4" section with:
+- the files changed
+- JS, CSS and builder-data sizes against the budgets
+- test results (pytest count, node count)
+- the oracle result (CR4-6.5)
+- the CR4-7 browser results, with screenshot paths
+- any deviation.
+
+### CR4 addendum: focus rings clipped by the step viewport (Tester fix)
+
+Found by the coder in the CR4-3 focus-ring check and confirmed by the Tester: `.builder__viewport { overflow: hidden }` was flush with the option grids, so the outer 6px (3px outline + 3px offset) of the focus ring was clipped on every step's edge options (all steps except the hours slider). It predates CR4.
+
+Fix (CSS only, no look change): `.builder__viewport { touch-action: pan-y; overflow: hidden; padding: 6px; margin: -6px; }`. The padding gives the ring room inside the clip; the equal negative margin keeps every option exactly where it was. `overflow: hidden` stays, so the step-slide animation is still clipped (the slide now has 6px of transparent bleed at the edges). Test: `test_builder.py::test_viewport_keeps_focus_rings_inside_the_clip` (padding at least outline width + offset, margin the negative of it, overflow still hidden). Browser check at 390, 639, 640, 900 and 1366 for every step.

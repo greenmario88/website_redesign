@@ -35,7 +35,11 @@
     return s;
   }
   function backdropChoices(d, id) {
-    return ids(d.backdrops).filter(function (b) { return b !== 'own' || has(d.own_backdrop_starts, id); });
+    var p = preset(d, id), top = p ? d.levels.indexOf(p.backdrop_level) : -1;
+    return d.backdrops.filter(function (b) {
+      if (b.id === 'own') return has(d.own_backdrop_starts, id);
+      return !p || d.levels.indexOf(b.level) <= top;
+    }).map(function (b) { return b.id; });
   }
   function overlayChoices(d, id) {
     return (instant(d, id) || d).overlay_choices.slice();

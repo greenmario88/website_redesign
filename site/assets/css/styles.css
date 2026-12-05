@@ -231,6 +231,7 @@ details p { padding: 0 1.25rem 1rem; margin: 0; }
 /* Builder */
 /* No JS: html:not(.js) hides everything interactive and the page shows the 6 cards in full. */
 html:not(.js) .js-only, html:not(.js) .start-card__input, html:not(.js) .start-card__selected, html:not(.js) .start-card__toggle { display: none !important; }
+html.js .start-card__cta { display: none !important; }
 html:not(.js) .builder { display: block; }
 .builder { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
 .builder__stage { display: contents; }
@@ -268,7 +269,8 @@ html:not(.js) .builder { display: block; }
 @media (min-width: 900px) { .builder-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: .35rem; overflow: visible; } .builder-steps button { width: 100%; padding: .2rem .4rem; white-space: normal; line-height: 1.15; } }
 @media (min-width: 1200px) { .builder-steps { display: flex; flex-wrap: nowrap; gap: .15rem; } .builder-steps li { flex: 1 1 0; min-width: 0; } .builder-steps button { padding: .2rem .3rem; border-width: 0; font-size: .82rem; } }
 .builder__progress { color: var(--color-ink-muted); font-weight: 500; margin-bottom: .5rem; }
-.builder__viewport { touch-action: pan-y; overflow: hidden; }
+/* 6px = focus ring (3px) + offset (3px). The padding keeps the ring inside the overflow clip; the negative margin keeps every option where it was. */
+.builder__viewport { touch-action: pan-y; overflow: hidden; padding: 6px; margin: -6px; }
 .builder-step { border: 0; margin: 0; padding: 0; min-width: 0; }
 .builder-step.is-enter-fwd { animation: step-fwd .3s ease; }
 .builder-step.is-enter-back { animation: step-back .3s ease; }
@@ -280,6 +282,9 @@ html:not(.js) .builder { display: block; }
 .builder-hint, .builder-note, .builder__need, .builder-summary__hint { color: var(--color-ink-muted); }
 .builder-options { display: grid; gap: .5rem; grid-template-columns: 1fr; }
 @media (min-width: 640px) { .builder-options { grid-template-columns: repeat(2, 1fr); } }
+.builder-options--extras { align-items: stretch; }
+.builder-options--extras > .builder-option { min-width: 0; }
+@media (min-width: 640px) { .builder-options--extras { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .builder-option { position: relative; display: flex; align-items: center; gap: .75rem; min-height: 44px; padding: .6rem .9rem; background: var(--color-white); border: 2px solid rgba(22, 24, 29, .15); border-radius: 12px; cursor: pointer; }
 .builder-option input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .builder-option:has(input:checked) { border-color: var(--color-blue-dark); box-shadow: inset 0 0 0 1px var(--color-blue-dark); background: var(--color-cream); }
