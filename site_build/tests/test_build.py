@@ -1,6 +1,7 @@
 import copy
 import json
 import re
+import shutil
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -30,7 +31,7 @@ def soup(site: Path, out: str) -> BeautifulSoup:
 
 def test_expected_files(site_dirs):
     for rel in HTML + ["sitemap.xml", "robots.txt", "favicon.ico", "assets/css/styles.css",
-                       "assets/js/main.js"]:
+                       "assets/js/main.js", "assets/js/pricing.js", "assets/js/builder.js"]:
         assert (site_dirs / rel).is_file(), rel
 
 
@@ -101,7 +102,7 @@ def test_images_have_alt_and_dims(site_dirs):
         s = soup(site_dirs, out)
         for img in s.find_all("img"):
             assert img.has_attr("alt") and img.get("width") and img.get("height"), (out, img)
-            if img.find_parent("picture") and "tier-badge" not in (img.get("class") or []):
+            if img.find_parent("picture") and not {"tier-badge", "backdrop-thumb__img", "stage__banner-img"} & set(img.get("class") or []):
                 assert img["alt"].strip(), (out, img)
 
 
@@ -144,7 +145,7 @@ def test_pricing_facts(site_dirs):
     nested = bronze.select("li > ul")[0]
     assert [li.get_text(strip=True) for li in nested.find_all("li")] == ["Photo", "GIF"]
     silver = s.select_one('[data-package="silver"]')
-    assert "Choice of 1-2" in silver.select("li > ul")[-1].get_text()
+    assert "All 6 Filters" in silver.select("li > ul")[-1].get_text()
 
 
 def test_nav(site_dirs):
@@ -196,3 +197,45 @@ def test_empty_featured_label_hides_ribbon(tmp_path, monkeypatch):
     build(out=tmp_path)
     s = soup(tmp_path, "pricing/index.html")
     assert not s.select(".price-card__ribbon") and not s.select(".price-card--featured")
+    assert not s.select(".builder-option__ribbon")
+
+
+def test_build_removes_orphan_images(built_site):
+    """Derivatives the build did not write this run (removed ids, changed crop widths) never linger."""
+    img = built_site / "assets" / "img"
+    before = sorted(p.name for p in img.iterdir())
+    orphans = [img / "backdrop-banner-gone-99.jpg", img / "backdrop-banner-gone-99.webp", img / "old-photo-640.png"]
+    for o in orphans:
+        o.write_bytes(b"x")
+    build(out=built_site)
+    assert not any(o.exists() for o in orphans)
+    assert sorted(p.name for p in img.iterdir()) == before  # favicons and every real derivative kept
+
+
+def test_orphan_cleanup_only_touches_generated_derivatives_in_assets_img(tmp_path, built_site):
+    """The cleanup deletes flat `<name>-<width>.<ext>` files in assets/img that this run did not write, and nothing
+    else: not hand-placed files, subfolders, symlinks, other asset folders, files beside assets/, or content/."""
+    out = tmp_path / "out"
+    shutil.copytree(built_site, out)
+    content = tmp_path / "content"
+    shutil.copytree(CONTENT_DIR, content, ignore=shutil.ignore_patterns("raw", "pages"))
+    outside = tmp_path / "precious"
+    outside.mkdir()
+    (outside / "keep-640.png").write_bytes(b"x")
+    img = out / "assets" / "img"
+    keep = [img / "hand-placed.txt", img / "README", img / "sub" / "old-640.png", out / "assets" / "other-640.png",
+            out / "notes-640.png", content / "vendor" / "stray-640.png", outside / "keep-640.png"]
+    (img / "sub").mkdir()
+    for k in keep:
+        k.write_bytes(b"x")
+    (img / "linked-640.png").symlink_to(outside / "keep-640.png")
+    (img / "linkdir-640").symlink_to(outside, target_is_directory=True)
+    gone = img / "backdrop-gone-640.webp"
+    gone.write_bytes(b"x")
+    before = {p.relative_to(content): p.read_bytes() for p in content.rglob("*") if p.is_file() and p.name != "stray-640.png"}
+    build(out=out, content=content)
+    assert not gone.exists()
+    assert all(k.exists() for k in keep), [k for k in keep if not k.exists()]
+    assert (img / "linked-640.png").is_symlink() and (img / "linkdir-640").is_symlink() and (outside / "keep-640.png").exists()
+    assert {p.relative_to(content): p.read_bytes() for p in content.rglob("*")
+            if p.is_file() and p.name != "stray-640.png"} == before  # content/ untouched

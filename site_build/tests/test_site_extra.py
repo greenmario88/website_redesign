@@ -167,7 +167,7 @@ def _booking_anchors(site, out):
 def test_booking_cta_counts(site_dirs):
     expected = {
         "index.html": (3, 0),
-        "pricing/index.html": (3, 5),
+        "pricing/index.html": (4, 5),
         "services/index.html": (1, 2),
         "about-us/index.html": (1, 0),
         "get-in-touch/index.html": (1, 0),
