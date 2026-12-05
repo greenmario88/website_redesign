@@ -165,19 +165,25 @@ def _booking_anchors(site, out):
 
 
 def test_booking_cta_counts(site_dirs):
-    expected = {
-        "index.html": (3, 0),
-        "pricing/index.html": (3, 5),
-        "services/index.html": (1, 2),
-        "about-us/index.html": (1, 0),
-        "get-in-touch/index.html": (1, 0),
-        "404.html": (1, 0),
+    expected = {  # (book, consult, js_book, js_consult); the JS view drops the card CTAs hidden by CSS
+        "index.html": (3, 0, 3, 0),
+        "pricing/index.html": (4, 5, 2, 1),
+        "services/index.html": (1, 2, 1, 2),
+        "about-us/index.html": (1, 0, 1, 0),
+        "get-in-touch/index.html": (1, 0, 1, 0),
+        "404.html": (1, 0, 1, 0),
     }
     assert set(expected) == set(HTML)
-    for out, (book, consult) in expected.items():
-        texts = [visible_text(a) for a in _booking_anchors(site_dirs, out)]
+    for out, (book, consult, js_book, js_consult) in expected.items():
+        anchors = _booking_anchors(site_dirs, out)
+        texts = [visible_text(a) for a in anchors]
         assert texts.count("book now") == book, out
         assert texts.count("free consultation") == consult, out
+        js = [visible_text(a) for a in anchors if "start-card__cta" not in " ".join(a.get("class", []))]
+        assert js.count("book now") == js_book, out
+        assert js.count("free consultation") == js_consult, out
+        has_cta = bool(soup(site_dirs, out).select(".start-card__cta"))
+        assert has_cta == (out == "pricing/index.html"), out
 
 
 def test_no_hardcoded_honeybook_in_templates():
