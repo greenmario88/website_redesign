@@ -69,3 +69,42 @@ def test_render_unknown_token_raises():
         render("{{nope}}", {}, {})
     with pytest.raises(KeyError):
         render("{{picture:nope}}", {}, {})
+
+
+def test_image_source_dir_defaults_to_media():
+    from site_build.config import ImageSource
+    assert ImageSource("a.png", (1,), ("png",)).dir == "media"
+
+
+def test_banner_box_change_invalidates_cache(tmp_path):
+    """A changed box that keeps the same crop width still regenerates the file (not just the source mtime)."""
+    import os
+    from site_build.images import make_banner_derivatives
+    src = Image.new("RGB", (400, 200), (10, 10, 10))
+    for x in range(400):
+        for y in range(200):
+            src.putpixel((x, y), (x % 256, y % 256, 90))
+    src.save(tmp_path / "s.jpg", "JPEG", quality=95)
+    out = tmp_path / "o"
+    a = make_banner_derivatives(tmp_path / "s.jpg", out, "b", (400,), ("jpg", "webp"), (0.0, 50.0, 50.0, 100.0))
+    for v in a:  # make them look newer than the source
+        os.utime(v.path, (v.path.stat().st_atime, tmp_path.joinpath("s.jpg").stat().st_mtime + 1000))
+    same = make_banner_derivatives(tmp_path / "s.jpg", out, "b", (400,), ("jpg", "webp"), (0.0, 50.0, 50.0, 100.0))
+    assert all(v.path.stat().st_mtime == w.path.stat().st_mtime for v, w in zip(a, same))  # reused
+    before = {v.path: v.path.read_bytes() for v in a}
+    moved = make_banner_derivatives(tmp_path / "s.jpg", out, "b", (400,), ("jpg", "webp"), (50.0, 0.0, 100.0, 50.0))
+    assert [v.path for v in moved] == [v.path for v in a]  # same names (same crop width 200)
+    assert all(before[v.path] != v.path.read_bytes() for v in moved)  # regenerated
+
+
+def test_crop_change_invalidates_cache(tmp_path):
+    import os
+    src = _jpg(tmp_path / "a.jpg", size=(300, 200))
+    v = make_derivatives(src, tmp_path / "o", "a", (100,), ("jpg", "webp"), crop=(0, 0, 150, 100))
+    for x in v:
+        os.utime(x.path, (x.path.stat().st_atime, src.stat().st_mtime + 1000))
+    m = [x.path.stat().st_mtime for x in v]
+    make_derivatives(src, tmp_path / "o", "a", (100,), ("jpg", "webp"), crop=(0, 0, 150, 100))
+    assert [x.path.stat().st_mtime for x in v] == m  # same crop: reused
+    make_derivatives(src, tmp_path / "o", "a", (100,), ("jpg", "webp"), crop=(0, 0, 150, 120))
+    assert [x.path.stat().st_mtime for x in v] != m  # different crop: regenerated

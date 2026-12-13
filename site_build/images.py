@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Sequence
 
-from PIL import Image, ImageOps
+from PIL import Image, ImageOps, PngImagePlugin
 
 JPEG_QUALITY = 78
 
@@ -47,20 +47,41 @@ def _prep(im: Image.Image, fmt: str) -> Image.Image:
     return im.convert("RGBA" if has_alpha else "RGB")
 
 
-def _save(im: Image.Image, path: Path, fmt: str, icc) -> None:
+def _save(im: Image.Image, path: Path, fmt: str, icc, stamp: str | None = None) -> None:
+    """`stamp` (crop/box description) is stored in the file so a changed crop or box invalidates the cache."""
     path.parent.mkdir(parents=True, exist_ok=True)
     out = _prep(im, fmt)
+    tag = stamp.encode() if stamp else None
     if fmt == "jpg":
         kw = {"quality": JPEG_QUALITY, "optimize": True, "progressive": True}
         if icc:
             kw["icc_profile"] = icc
+        if tag:
+            kw["comment"] = tag
         out.save(path, "JPEG", **kw)
     elif fmt == "webp":
-        out.save(path, "WEBP", quality=75, method=6)
+        out.save(path, "WEBP", quality=75, method=6, **({"xmp": tag} if tag else {}))
     elif fmt == "png":
-        out.save(path, "PNG", optimize=True)
+        info = None
+        if tag:
+            info = PngImagePlugin.PngInfo()
+            info.add_text("cp-stamp", stamp)
+        out.save(path, "PNG", optimize=True, pnginfo=info)
     else:
         raise ValueError(f"unsupported format: {fmt}")
+
+
+def _fresh(path: Path, src_mtime: float, stamp: str | None) -> bool:
+    """An existing derivative is reusable when it is newer than the source and carries the same crop/box stamp."""
+    if not path.exists() or path.stat().st_mtime < src_mtime:
+        return False
+    if stamp is None:
+        return True
+    with Image.open(path) as ex:
+        got = ex.info.get("comment") or ex.info.get("xmp") or (ex.text.get("cp-stamp") if hasattr(ex, "text") else None)
+    if isinstance(got, bytes):
+        got = got.decode("utf-8", "replace")
+    return got == stamp
 
 
 def make_derivatives(src: Path, out_dir: Path, name: str, widths: Sequence[int],
@@ -70,6 +91,7 @@ def make_derivatives(src: Path, out_dir: Path, name: str, widths: Sequence[int],
     if not src.exists():
         raise FileNotFoundError(f"source image not found: {src.name}")
     src_mtime = src.stat().st_mtime
+    stamp = f"crop={tuple(crop)}" if crop else None
     base = None
     icc = None
     src_w = 0
@@ -82,14 +104,51 @@ def make_derivatives(src: Path, out_dir: Path, name: str, widths: Sequence[int],
             path = out_dir / f"{name}-{tw}.{fmt}"
             if any(v.path == path for v in variants):
                 continue
-            if (not force) and path.exists() and path.stat().st_mtime >= src_mtime:
+            if (not force) and _fresh(path, src_mtime, stamp):
                 with Image.open(path) as ex:
                     variants.append(Variant(path, ex.width, ex.height, fmt))
                 continue
             th = max(1, round(base.height * tw / base.width))
             resized = base.resize((tw, th), Image.LANCZOS) if base.width != tw else base.copy()
-            _save(resized, path, fmt, icc)
+            _save(resized, path, fmt, icc, stamp)
             variants.append(Variant(path, tw, th, fmt))
+    return variants
+
+
+def make_banner_derivatives(src: Path, out_dir: Path, name: str, widths: Sequence[int],
+                            formats: Sequence[str], box, *, force: bool = False) -> list[Variant]:
+    """Banner layer: for each width, resize the whole image exactly as make_derivatives does, then cut the
+    integer-pixel rectangle `box` ((x0, y0, x1, y1) in % of the image). The crop therefore matches the full-size
+    derivative at that width pixel for pixel. Files are named by the crop width."""
+    src = Path(src)
+    out_dir = Path(out_dir)
+    if not src.exists():
+        raise FileNotFoundError(f"source image not found: {src.name}")
+    src_mtime = src.stat().st_mtime
+    stamp = f"box={tuple(box)}"
+    base = None
+    icc = None
+    src_w = 0
+    variants: list[Variant] = []
+    for w in sorted(set(widths)):
+        for fmt in formats:
+            if base is None:
+                base, src_w, icc = _load(src, max(widths), None)
+            tw = min(w, src_w)
+            th = max(1, round(base.height * tw / base.width))
+            rect = (round(box[0] * tw / 100), round(box[1] * th / 100),
+                    round(box[2] * tw / 100), round(box[3] * th / 100))
+            cw, ch = rect[2] - rect[0], rect[3] - rect[1]
+            path = out_dir / f"{name}-{cw}.{fmt}"
+            if any(v.path == path for v in variants):
+                continue
+            if (not force) and _fresh(path, src_mtime, stamp):
+                with Image.open(path) as ex:
+                    variants.append(Variant(path, ex.width, ex.height, fmt))
+                continue
+            resized = base.resize((tw, th), Image.LANCZOS) if base.width != tw else base.copy()
+            _save(resized.crop(rect), path, fmt, icc, stamp)
+            variants.append(Variant(path, cw, ch, fmt))
     return variants
 
 
